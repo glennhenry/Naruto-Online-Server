@@ -15,7 +15,7 @@ class GetNpcLocationHandler: FanchantHandler<NarutoFanchant<GetNpcLocationResque
     override suspend fun handle(ctx: HandlerContext<NarutoFanchant<GetNpcLocationResquest>>) = with(ctx) {
         connection.write(
             response(GetNpcLocationResponse(
-                npcList = listOf(NpcLocation.dummy()),
+                npcList = emptyList(),
                 sceneId = 2015003
             ), fanchant)
         )
