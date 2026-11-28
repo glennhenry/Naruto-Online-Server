@@ -11,6 +11,7 @@ import game.player.register.RegisterRequest
 import game.gdpr.GetRoleRequest
 import game.player.character.GetPlayerInfoRequest
 import game.player.login.GameLoginRequest
+import game.player.view.GetNpcLocationResquest
 import game.startup.login.LoginRequest
 import game.telemetry.ReportLog
 import java.io.DataInputStream
@@ -92,6 +93,7 @@ class NarutoFanchantGuide : FanchantGuide<SocketProtocol> {
             ProtocolCmd.GET_FRIEND_LIST -> null
             ProtocolCmd.CMD_PING -> null
             ProtocolCmd.GET_PLAYER_VIEW -> Protobuf.decode<GetPlayerInfoRequest>(bytes)
+            ProtocolCmd.GET_NPC_LOCATION -> Protobuf.decode<GetNpcLocationResquest>(bytes)
             else -> {
                 Fancam.warn {
                     "Discovered unrecognized commandId: '${decoded.commandId}'"

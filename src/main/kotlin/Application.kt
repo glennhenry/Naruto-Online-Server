@@ -43,6 +43,7 @@ import game.others.PingHandler
 import game.player.character.GetPlayerInfoHandler
 import game.player.friend.GetFriendListHandler
 import game.player.login.GameLoginHandler
+import game.player.view.GetNpcLocationHandler
 import game.player.view.GetPlayerViewListHandler
 import game.player.vip.GetVIPInfoHandler
 import game.startup.login.LoginHandler
@@ -268,4 +269,5 @@ fun GameStageInitContext.handlers(serverContext: ServerContext) {
     handler(GetFriendListHandler())
     handler(PingHandler())
     handler(GetPlayerViewListHandler())
+    handler(GetNpcLocationHandler())
 }
