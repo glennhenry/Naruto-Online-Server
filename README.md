@@ -10,9 +10,7 @@ Made with [Encore](https://github.com/glennhenry/Encore).
 
 # Progress
 
-As of now, we have successfully connected the game with our server. We have also discovered the game's protocol and has been able to respond correctly.
-
-However, we are still stuck in the 100% of loading progress.
+As of now, we have successfully entered the game with our server. However, error still occurs and we can't move or perform any actions yet.
 
 <img src="progress.png" alt="gameplay image" width=300/>
 
