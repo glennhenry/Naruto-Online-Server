@@ -17,7 +17,7 @@ class GetPlayerViewListHandler: FanchantHandler<NarutoFanchant<GetPlayerViewList
             response(GetPlayerViewListResponse(
                 playerViewList = emptyList(),
                 teamMoveList = emptyList(),
-                selfTeam = TeamShowInfo.dummy(),
+                selfTeam = null,
                 sceneId = 2015003
             ),fanchant)
         )
