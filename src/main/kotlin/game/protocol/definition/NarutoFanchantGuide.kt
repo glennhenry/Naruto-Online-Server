@@ -95,6 +95,7 @@ class NarutoFanchantGuide : FanchantGuide<SocketProtocol> {
             ProtocolCmd.CMD_PING -> null
             ProtocolCmd.GET_PLAYER_VIEW -> Protobuf.decode<GetPlayerViewListRequest>(bytes)
             ProtocolCmd.GET_NPC_LOCATION -> Protobuf.decode<GetNpcLocationResquest>(bytes)
+            ProtocolCmd.TASK_GET_HISTORY -> null
             else -> {
                 Fancam.warn {
                     "Discovered unrecognized commandId: '${decoded.commandId}'"

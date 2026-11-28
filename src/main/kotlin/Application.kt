@@ -50,6 +50,7 @@ import game.startup.login.LoginHandler
 import game.protocol.NarutoFallbackHandler
 import game.protocol.definition.NarutoFanchantGuide
 import game.startup.others.GetEncryptListHandler
+import game.tasks.GetCompleteTaskIdListHandler
 import game.tasks.GetTaskInfoHandler
 import game.telemetry.SysReportHandler
 import io.ktor.server.application.*
@@ -270,4 +271,5 @@ fun GameStageInitContext.handlers(serverContext: ServerContext) {
     handler(PingHandler())
     handler(GetPlayerViewListHandler())
     handler(GetNpcLocationHandler())
+    handler(GetCompleteTaskIdListHandler())
 }
