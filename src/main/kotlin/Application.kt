@@ -37,6 +37,7 @@ import game.gdpr.GetRoleHandler
 import game.gdpr.ReportGDPRCheckHandler
 import game.health.PlayerHeartBeatHandler
 import game.activities.wishingLantern.WishingLightQueryHandler
+import game.battle.FightReconnectQueryHandler
 import game.dungeon.GetRaidsStateHandler
 import game.items.GetItemListHandler
 import game.others.PingHandler
@@ -272,4 +273,5 @@ fun GameStageInitContext.handlers(serverContext: ServerContext) {
     handler(GetPlayerViewListHandler())
     handler(GetNpcLocationHandler())
     handler(GetCompleteTaskIdListHandler())
+    handler(FightReconnectQueryHandler())
 }
