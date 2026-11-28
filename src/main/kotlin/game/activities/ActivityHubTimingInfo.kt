@@ -11,7 +11,7 @@ data class ActivityHubTimingInfo(
     companion object {
         fun dummy(): ActivityHubTimingInfo {
             return ActivityHubTimingInfo(
-                timingActivityId = 1, // nine tails
+                timingActivityId = 13,
                 timingActivityDesc = "Timing activity description",
                 canEnter = true
             )

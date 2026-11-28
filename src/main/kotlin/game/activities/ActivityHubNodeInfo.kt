@@ -17,18 +17,18 @@ data class ActivityHubNodeInfo(
     val isGetPoint: Int
 ) {
     companion object {
-        fun dummy(): ActivityHubNodeInfo {
+        fun dummy(id: Int, activityId: Int): ActivityHubNodeInfo {
             return ActivityHubNodeInfo(
-                id = 1,
-                time = listOf("11:10", "12:10"),
+                id = id,
+                time = listOf("11:10-11:20", "12:10"),
                 day = listOf(1, 3),
                 specialDay = "Monday",
-                allTime = 100,
-                remainderTime = 20,
+                allTime = 0,
+                remainderTime = 0,
                 status = ActivityStatus(1u, 1u),
                 meetSpecialCondition = true,
                 activePoint = 15,
-                activityId = 1,
+                activityId = activityId,
                 isGetPoint = 1
             )
         }

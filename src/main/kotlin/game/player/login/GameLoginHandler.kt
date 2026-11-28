@@ -25,7 +25,7 @@ class GameLoginHandler : FanchantHandler<NarutoFanchant<GameLoginRequest>> {
     fun createLogin(): GameLoginResponse {
         return GameLoginResponse(
             channel = 1u,
-            scene = 10002u, // North Konoha
+            scene = 2015003u, // North Konoha
             player = PlayerInfo.dummy("Kakashi", PlayerKey(1u, 1u, 10u)),
             from = 1u,
             secondaryPasswordInfo = SecondaryPasswordInfo(

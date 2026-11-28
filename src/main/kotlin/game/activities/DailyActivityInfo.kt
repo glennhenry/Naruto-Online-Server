@@ -12,7 +12,7 @@ data class DailyActivityInfo(
     companion object {
         fun dummy(): DailyActivityInfo {
             return DailyActivityInfo(
-                id = 1,
+                id = 501,
                 allTime = 1200,
                 remainderTime = 600,
                 cdTime = 200

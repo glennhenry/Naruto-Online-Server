@@ -22,7 +22,7 @@ import encore.time.source.SystemTimeSource
 import encore.venue.Venue
 import game.GameIdentity
 import game.Globals
-import game.OpenActivityHubHandler
+import game.activities.OpenActivityHubHandler
 import game.activities.GetActivityMainUIHandler
 import game.activities.dayActivity.GetDayActivityInfoHandler
 import game.player.honor.HonorSettingHandler

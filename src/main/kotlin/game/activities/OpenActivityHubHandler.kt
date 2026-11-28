@@ -1,11 +1,7 @@
-package game
+package game.activities
 
 import encore.network.handler.FanchantHandler
 import encore.network.handler.HandlerContext
-import game.activities.ActivityHubNodeInfo
-import game.activities.DailyItem
-import game.activities.DailyItemStore
-import game.activities.OpenActivityHubResponse
 import game.protocol.definition.NarutoFanchant
 import game.protocol.definition.ProtocolCmd
 import game.protocol.definition.cmdtype
@@ -18,9 +14,10 @@ class OpenActivityHubHandler : FanchantHandler<NarutoFanchant<*>> {
         connection.write(
             response(
                 OpenActivityHubResponse(
-                    todayActivityList = listOf(ActivityHubNodeInfo.dummy()),
-                    otherActivityList = listOf(ActivityHubNodeInfo.dummy()),
-                    activePoint = 1,
+                    // listOf(ActivityHubNodeInfo.dummy(1, 2101))
+                    todayActivityList = emptyList(),
+                    otherActivityList = emptyList(),
+                    activePoint = 0,
                     storeInfo = DailyItemStore(listOf(DailyItem.dummy()))
                 ), fanchant
             )
