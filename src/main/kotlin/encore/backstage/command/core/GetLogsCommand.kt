@@ -8,8 +8,8 @@ import encore.backstage.command.types.CommandResult
 import encore.fancam.events.LogEvent
 import encore.fancam.events.TrackEvent
 import encore.fancam.impl.OfficialFancam
+import encore.time.preciseBasicDateFormatter
 import game.core.context.ServerContext
-import preciseBasicDateFormatter
 
 /**
  * A command to retrieve the last N recent server logs.

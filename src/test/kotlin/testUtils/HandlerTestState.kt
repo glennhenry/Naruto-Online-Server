@@ -1,15 +1,15 @@
 package testUtils
 
 import encore.context.FakeContextFactory
+import encore.network.fanchant.Fanchant
+import encore.network.handler.HandlerContext
+import encore.network.transport.ConnectionIdentity
+import encore.network.transport.TestConnection
 import game.core.context.PlayerContext
 import game.core.context.PlayerSubunits
 import game.core.context.ServerContext
 import game.core.mongo.collection.PlayerAccount
 import game.core.mongo.collection.PlayerId
-import encore.network.fanchant.Fanchant
-import encore.network.handler.HandlerContext
-import encore.network.transport.ConnectionIdentity
-import encore.network.transport.TestConnection
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.test.StandardTestDispatcher
 

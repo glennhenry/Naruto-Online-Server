@@ -4,7 +4,7 @@ import encore.fancam.Fancam
 import encore.route.RouteHandler
 import encore.venue.Venue
 import game.assets.common.BaseAssetsDir
-import io.ktor.http.HttpStatusCode
+import io.ktor.http.*
 import io.ktor.server.http.content.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*

@@ -1,12 +1,7 @@
 package game.player.character
 
-import game.map.MapAttackCareerType
-import game.map.MapAttackColor
 import game.player.common.PlayerKey
 import game.player.common.Point
-import game.player.honor.HonorShowTitle
-import game.player.pk.FreePkPlayerStats
-import game.player.pk.ShowFreePKBattle
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.protobuf.ProtoNumber

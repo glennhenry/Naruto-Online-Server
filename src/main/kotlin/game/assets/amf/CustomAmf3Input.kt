@@ -1,10 +1,9 @@
-package game.amf
+package game.assets.amf
 
 import flex.messaging.io.PropertyProxyRegistry
 import flex.messaging.io.SerializationContext
 import flex.messaging.io.amf.ASObject
 import flex.messaging.io.amf.Amf3Input
-import kotlin.collections.set
 
 /**
  * Custom Amf3Input implementation:

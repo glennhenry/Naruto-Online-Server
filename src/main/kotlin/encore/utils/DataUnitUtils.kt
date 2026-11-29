@@ -1,7 +1,7 @@
 package encore.utils
 
 import java.io.File
-import java.util.Locale
+import java.util.*
 
 /**
  * Converts this amount of MB into bytes.

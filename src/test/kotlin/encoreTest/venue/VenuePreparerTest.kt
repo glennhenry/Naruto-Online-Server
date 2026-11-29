@@ -1,19 +1,15 @@
 package encoreTest.venue
 
+import encore.EncoreConfig
 import encore.annotation.runtime.VenueKey
 import encore.fancam.Fancam
 import encore.fancam.events.Level
-import encore.EncoreConfig
 import encore.venue.FakeEnvProvider
 import encore.venue.VenuePreparer
 import testUtils.TestFancam
 import testUtils.assertDoesNotFail
 import testUtils.toTempFile
-import kotlin.test.BeforeTest
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
-import kotlin.test.assertTrue
+import kotlin.test.*
 
 class VenuePreparerTest {
     @BeforeTest

@@ -1,12 +1,12 @@
 package encore.acts
 
-import basicDateFormatter
 import encore.acts.choreo.Choreography
 import encore.acts.choreo.ChoreographyContext
 import encore.fancam.Fancam
 import encore.fancam.Tags
 import encore.fancam.events.Level
 import encore.time.TimeCenter
+import encore.time.basicDateFormatter
 import encore.time.source.SystemTimeSource
 import encore.time.source.TimeSource
 import encore.utils.Emoji

@@ -1,10 +1,10 @@
 package testUtils
 
 import encore.account.model.Profile
-import game.core.mongo.collection.PlayerAccount
-import game.core.mongo.collection.PlayerId
 import encore.time.TimeCenter
 import encore.utils.hash
+import game.core.mongo.collection.PlayerAccount
+import game.core.mongo.collection.PlayerId
 
 fun createAccount(playerId: PlayerId, username: String, password: String): PlayerAccount {
     return PlayerAccount(

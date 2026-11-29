@@ -4,7 +4,7 @@ import encore.fancam.Fancam
 import encore.serialization.toAmfValue
 import encore.utils.jsonPrettyPrinter
 import encore.utils.toJsonString
-import game.amf.Amf
+import game.assets.amf.Amf
 import game.assets.common.ResourceDecodeStatus
 import java.io.ByteArrayOutputStream
 import java.io.File

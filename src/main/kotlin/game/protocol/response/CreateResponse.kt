@@ -1,8 +1,8 @@
 package game.protocol.response
 
 import encore.serialization.Protobuf
-import game.protocol.definition.NarutoFanchant
 import game.protocol.TeaCipher
+import game.protocol.definition.NarutoFanchant
 import java.io.ByteArrayOutputStream
 import java.io.DataOutputStream
 

@@ -1,4 +1,4 @@
-package game.amf
+package game.assets.amf
 
 import flex.messaging.io.PropertyProxyRegistry
 import flex.messaging.io.SerializationContext

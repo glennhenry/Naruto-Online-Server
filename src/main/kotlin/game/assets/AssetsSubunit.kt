@@ -2,7 +2,6 @@ package game.assets
 
 import encore.subunit.Subunit
 import encore.subunit.scope.ServerScope
-import game.assets.mirror.LocalAssetsIndex
 
 /**
  * Assets subunit

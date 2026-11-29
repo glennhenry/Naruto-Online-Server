@@ -1,4 +1,4 @@
-package game.amf
+package game.assets.amf
 
 /**
  * Mark a particular class as AMF-serializable.

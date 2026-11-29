@@ -5,8 +5,8 @@ import encore.fancam.events.Level
 import encore.fancam.events.LogEvent
 import encore.fancam.events.TraceElement
 import encore.fancam.events.label
-import preciseBasicDateFormatter
-import preciseDetailedDateFormatter
+import encore.time.preciseBasicDateFormatter
+import encore.time.preciseDetailedDateFormatter
 
 /**
  * Formatter implementation tailored for:

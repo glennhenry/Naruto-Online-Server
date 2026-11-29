@@ -1,4 +1,4 @@
-package game.amf
+package game.assets.amf
 
 import flex.messaging.io.AbstractProxy
 import flex.messaging.io.amf.ASObject

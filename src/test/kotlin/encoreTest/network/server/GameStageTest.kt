@@ -1,7 +1,5 @@
 package encoreTest.network.server
 
-import game.core.context.ServerContext
-import game.core.mongo.collection.PlayerId
 import encore.fancam.events.Level
 import encore.network.fanchant.Fanchant
 import encore.network.fanchant.guide.DecodeResult
@@ -12,6 +10,8 @@ import encore.network.stage.GameStage
 import encore.network.transport.ConnectionIdentity
 import encore.network.transport.TestConnection
 import encore.utils.safeAsciiString
+import game.core.context.ServerContext
+import game.core.mongo.collection.PlayerId
 import kotlinx.coroutines.*
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest

@@ -5,7 +5,6 @@ import encore.network.fanchant.FanchantCoordinator
 import encore.network.handler.FanchantHandler
 import encore.network.handler.HandlerContext
 import encore.utils.support.className
-import kotlin.reflect.KClass
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith

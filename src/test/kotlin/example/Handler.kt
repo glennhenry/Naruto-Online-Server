@@ -1,12 +1,12 @@
 package example
 
+import encore.network.fanchant.Fanchant
+import encore.network.handler.FanchantHandler
+import encore.network.handler.HandlerContext
+import encore.network.transport.TestConnection
 import game.core.context.PlayerSubunits
 import game.core.context.ServerContext
 import game.core.mongo.collection.PlayerAccount
-import encore.network.transport.TestConnection
-import encore.network.handler.HandlerContext
-import encore.network.handler.FanchantHandler
-import encore.network.fanchant.Fanchant
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest

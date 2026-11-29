@@ -5,8 +5,8 @@ import encore.fancam.events.*
 import encore.fancam.formatter.toLimitedString
 import encore.serialization.toJsonElement
 import encore.time.TimeCenter
+import encore.time.preciseBasicDateFormatter
 import kotlinx.serialization.json.Json
-import preciseBasicDateFormatter
 
 /**
  * A minimal fancam implementation intended for bootstrap or testing.

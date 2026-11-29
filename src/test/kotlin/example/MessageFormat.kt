@@ -1,8 +1,8 @@
 package example
 
+import encore.network.fanchant.Fanchant
 import encore.network.fanchant.guide.DecodeResult
 import encore.network.fanchant.guide.FanchantGuide
-import encore.network.fanchant.Fanchant
 import kotlin.test.*
 
 /**

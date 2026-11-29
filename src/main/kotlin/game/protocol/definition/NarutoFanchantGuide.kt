@@ -6,11 +6,11 @@ import encore.network.fanchant.guide.DecodeResult
 import encore.network.fanchant.guide.FanchantGuide
 import encore.serialization.Protobuf
 import encore.utils.startsWithBytes
-import game.player.register.RecommendRoleNameRequest
-import game.player.register.RegisterRequest
 import game.gdpr.GetRoleRequest
 import game.player.character.GetPlayerInfoRequest
 import game.player.login.GameLoginRequest
+import game.player.register.RecommendRoleNameRequest
+import game.player.register.RegisterRequest
 import game.player.view.GetNpcLocationResquest
 import game.player.view.GetPlayerViewListRequest
 import game.startup.login.LoginRequest

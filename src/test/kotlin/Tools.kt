@@ -10,11 +10,7 @@ import game.assets.mirror.AssetsSyncer
 import game.assets.mirror.LocalAssetsIndex
 import game.assets.versioning.ResourceCfg
 import kotlinx.coroutines.runBlocking
-import java.io.ByteArrayInputStream
-import java.io.ByteArrayOutputStream
-import java.io.DataInputStream
-import java.io.DataOutputStream
-import java.io.File
+import java.io.*
 import java.nio.charset.Charset
 import java.util.zip.DeflaterOutputStream
 import java.util.zip.InflaterInputStream

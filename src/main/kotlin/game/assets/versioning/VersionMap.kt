@@ -1,7 +1,7 @@
 package game.assets.versioning
 
 import flex.messaging.io.amf.ASObject
-import game.amf.Amf
+import game.assets.amf.Amf
 import game.assets.common.AssetsPath
 import game.assets.common.VersionTag
 import kotlinx.serialization.Serializable
