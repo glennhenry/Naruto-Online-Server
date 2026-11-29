@@ -36,6 +36,7 @@ import game.core.context.ServerContext
 import game.core.mongo.RuntimeMongoCollections
 import game.core.routes.GameRoutes
 import game.core.routes.fileRoutes
+import game.dungeon.GetDungeonListHandler
 import game.dungeon.GetRaidsStateHandler
 import game.gdpr.GetRoleHandler
 import game.gdpr.ReportGDPRCheckHandler
@@ -297,4 +298,5 @@ fun GameStageInitContext.handlers(serverContext: ServerContext) {
     handler(GetNpcLocationHandler())
     handler(GetCompleteTaskIdListHandler())
     handler(FightReconnectQueryHandler())
+    handler(GetDungeonListHandler())
 }

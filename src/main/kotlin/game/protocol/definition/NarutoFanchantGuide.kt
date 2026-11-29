@@ -6,6 +6,7 @@ import encore.network.fanchant.guide.DecodeResult
 import encore.network.fanchant.guide.FanchantGuide
 import encore.serialization.Protobuf
 import encore.utils.startsWithBytes
+import game.dungeon.GetDungeonListRequest
 import game.gdpr.GetRoleRequest
 import game.player.character.GetPlayerInfoRequest
 import game.player.login.GameLoginRequest
@@ -97,6 +98,7 @@ class NarutoFanchantGuide : FanchantGuide<SocketProtocol> {
             ProtocolCmd.GET_NPC_LOCATION -> Protobuf.decode<GetNpcLocationResquest>(bytes)
             ProtocolCmd.TASK_GET_HISTORY -> null
             ProtocolCmd.CMD_FIGHT_RECONNECT_QUERY -> null
+            ProtocolCmd.GET_DUNGEON_LIST -> Protobuf.decode<GetDungeonListRequest>(bytes)
             else -> {
                 Fancam.warn {
                     "Discovered unrecognized commandId: '${decoded.commandId}'"

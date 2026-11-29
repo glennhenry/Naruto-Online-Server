@@ -64,8 +64,8 @@ data class PlayerInfo(
                 name = name,
                 ninjia = 10000101u,
                 location = Point(
-                    x = 50u,
-                    y = 60u
+                    x = 600u,
+                    y = 700u
                 ),
                 direction = 1u,
                 money = 10_002,
