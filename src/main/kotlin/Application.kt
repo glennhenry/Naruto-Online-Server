@@ -44,6 +44,7 @@ import game.health.PlayerHeartBeatHandler
 import game.items.GetItemListHandler
 import game.others.PingHandler
 import game.player.character.GetPlayerInfoHandler
+import game.player.friend.GetBlackListHandler
 import game.player.friend.GetFriendListHandler
 import game.player.honor.HonorSettingHandler
 import game.player.login.GameLoginHandler
@@ -299,4 +300,5 @@ fun GameStageInitContext.handlers(serverContext: ServerContext) {
     handler(GetCompleteTaskIdListHandler())
     handler(FightReconnectQueryHandler())
     handler(GetDungeonListHandler())
+    handler(GetBlackListHandler())
 }
