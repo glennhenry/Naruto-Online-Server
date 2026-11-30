@@ -11,8 +11,8 @@ import kotlinx.serialization.Serializable
 data class GetRaidsStateResponse(
     val ret: RetInfo = RetInfo(0, ""),
     val raidsState: RaidsType,
-    val dungeonRaidsInfo: DungeonRaidsInfo,
+    val dungeonRaidsInfo: DungeonRaidsInfo?,
     val raidsReward: List<RaidsCountReward>,
-    val examRaidsInfo: NinjaExamInfo,
+    val examRaidsInfo: NinjaExamInfo?,
     val stageItemInfo: List<ExamStageItemInfo>
 )

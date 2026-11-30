@@ -22,11 +22,11 @@ data class NpcLocation(
     companion object {
         fun dummy(): NpcLocation {
             return NpcLocation(
-                id = 1u,
+                id = 176u,
                 type = NpcType.NPC_TYPE_INTERACTION,
-                bornPoint = Point(48u, 66u),
+                bornPoint = Point(790u, 760u),
                 status = NpcStatus.NPC_STATUES_APPEAR,
-                npcRealId = 0u,
+                npcRealId = 27000039u,
                 isFight = false,
                 path = emptyList(),
                 speed = 1,

@@ -18,9 +18,9 @@ class GetRaidsStateHandler : FanchantHandler<NarutoFanchant<*>> {
             response(
                 GetRaidsStateResponse(
                     raidsState = RaidsType.PROTO_RAIDS_NONE_STATE,
-                    dungeonRaidsInfo = DungeonRaidsInfo.dummy(),
-                    raidsReward = listOf(RaidsCountReward.dummy()),
-                    examRaidsInfo = NinjaExamInfo.dummy(),
+                    dungeonRaidsInfo = null,
+                    raidsReward = emptyList(),
+                    examRaidsInfo = null,
                     stageItemInfo = emptyList()
                 ), fanchant
             )
