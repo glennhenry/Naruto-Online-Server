@@ -17,7 +17,7 @@ As of now, we have successfully entered the game with our server. However, the w
 - We don't know how to add NPCs. This includes adding portal to move between area.
 - We are basically stuck in the Hokage roof.
 
-<img src="progress.png" alt="gameplay image" width=300/>
+<img src="progress.png" alt="gameplay image" width=500/>
 
 # Server Manual
 
