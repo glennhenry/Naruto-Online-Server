@@ -19,7 +19,7 @@ class GetRoleHandler: FanchantHandler<NarutoFanchant<GetRoleRequest>> {
         connection.write(
             response(
                 GetRoleResponse(
-                    ret = RetInfo(-14001, ""),
+                    ret = RetInfo(0, ""),
                     gdprFlag = true, // unused
                     age = 18, // unused
                     region = 1, // unused

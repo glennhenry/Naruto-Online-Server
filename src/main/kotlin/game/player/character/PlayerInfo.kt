@@ -71,7 +71,7 @@ data class PlayerInfo(
                 money = 10_002,
                 yuanbao = 12345u,
                 dianquan = 3210u,
-                level = 11u,
+                level = 100u,
                 hp = 100123u,
                 maxHp = 102000u,
                 katha = 101u,
