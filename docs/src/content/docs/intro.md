@@ -10,23 +10,14 @@ Naruto Online is a flash game.
 
 ### Changes
 
-Below contains the changes made to the original files.
+No edit are done to the original files.
 
 Certain changes such as changing external domain to localhost is not required, but recommended to ensure our client do not make requests to official server.
 
-- huoying.qq domain for login cgi
-- huoying.qq domain for empty.swf
+- report.huoying.qq domain for report login cgi
+- res.huoying.qq domain for empty.swf
 
-#### entry.swf
-
-1. `entry.as` changed login cgi url to localhost (recommended)
-2. `ServerInfoRequest.as` changed `defaultIp` to localhost (not required)
-
-#### item2.pkg
-
-Edit the `NarutoServer.swf` embedded inside `item2.pkg`.
-
-1. Changed every external IP to localhost (not required)
+You can update `hosts` file for this.
 
 ### Logging
 
