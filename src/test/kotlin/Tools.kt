@@ -32,8 +32,9 @@ import kotlin.io.encoding.Base64
  *
  * How to run?
  * - Click the run button next to the main function.
- * - Use from terminal like `.\gradlew runTool -Ptool=<toolname>`
- * - Optionally, supply args with `--args=...`
+ * - Use from terminal like `.\gradlew runTool -Ptool=<toolname>`.
+ * - Optionally, supply args with `--args=...`.
+ * - Ensure you have the `workspace` and `workspace/output` folder.
  */
 
 /**

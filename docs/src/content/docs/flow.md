@@ -31,3 +31,5 @@ Particularly, `naruto.core.swf` and `naruto.include.swf` is the most important.
 - Afterward, a bunch of follow-up requests are sent: `GET_USER_INFO(196610)`, `CMD_ACTIVITY_WISHING_LIGHT_QUERY(1050033)`, `CMD_ACTIVITY_HUB_GET_MAIN_UI(251137)`, `CMD_ACTIVITY_HUB_OPEN(251138)`, `GET_ITEM_LIST(196644)`, `VIP_GET_VIP_DETAIL(250369)`, `GET_WIPE_OUT_STATE(196886)`, `TASK_GET_ALL_TASK_INFO(197377)`, `GET_DAY_ACTIVITY_INFO(251649)`, `GET_FRIEND_LIST(458753)`, `CMD_PING(250882)`. Note that certain requests are added because of the running event (e.g., wishing light).
 - After that, the loading closes, and the game starts to enter the world. There's two additional request: `GET_PLAYER_VIEW(196639)`, `GET_NPC_LOCATION(196640)`.
 - After loading, the game also checks for last fight to reconnect. It sends the request `CMD_FIGHT_RECONNECT_QUERY(196723)`
+- Then, two last message `GET_DUNGEON_LIST` and `CMD_FRIEND_GET_BLACK_LIST`.
+- This onward, you can move freely in the game.

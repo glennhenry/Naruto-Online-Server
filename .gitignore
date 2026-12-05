@@ -5,7 +5,7 @@ deploy/
 /assets/
 !backstage/assets/
 venue.secret.xml
-workspace/output/
+workspace/
 
 .gradle
 build/

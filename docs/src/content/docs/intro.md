@@ -10,9 +10,7 @@ Naruto Online is a flash game.
 
 ### Changes
 
-No edit are done to the original files.
-
-Certain changes such as changing external domain to localhost is not required, but recommended to ensure our client do not make requests to official server.
+No edit needs to be done to the original files. Though, the game make some requests to the official server:
 
 - report.huoying.qq domain for report login cgi
 - res.huoying.qq domain for empty.swf
