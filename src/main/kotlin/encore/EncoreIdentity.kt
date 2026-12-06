@@ -24,7 +24,7 @@ import java.time.MonthDay
  */
 object EncoreIdentity {
     const val Title = "Encore"
-    const val Version = "1.4.1"
+    const val Version = "1.5.0"
     const val VersionDate = "2026.12.06"
     const val Codename = "First award show"
     const val Slogan = "Bring it back live."

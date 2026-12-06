@@ -9,6 +9,10 @@ plugins {
     kotlin("plugin.noarg") version "2.4.21"
 }
 
+kotlin {
+    jvmToolchain(27)
+}
+
 group = "dev.narutool"
 version = "0.0.1"
 
