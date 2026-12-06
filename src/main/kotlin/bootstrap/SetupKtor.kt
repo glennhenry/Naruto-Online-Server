@@ -168,7 +168,7 @@ fun Application.configureWebSocket() {
     install(WebSockets) {
         pingPeriod = 15.seconds
         timeout = 15.seconds
-        masking = true
+        masking = false
     }
 }
 
