@@ -42,11 +42,15 @@ import encore.fancam.Tags
  * the [checkSuspend] should be used instead.
  *
  * @param title Descriptive name of this screening (e.g., "BuildingCreate")
- * @param target Logical target of this screening (e.g., `playerId`, `username`)
+ * @param target Logical target the screening is done to (e.g., `userId`, `username`)
+ * @param logSteps Whether each screeening steps should be logged or not.
+ *                 The logs tells which stage passes and fails.
+ *                 Error will always be logged.
  */
 class Screening(
     private val title: String,
     private val target: String = "",
+    private val logSteps: Boolean = false
 ) {
     private var stageIndex: Int = 1
     private var failed = false
@@ -87,12 +91,16 @@ class Screening(
         }
 
         if (!passed) {
-            Fancam.info(Tags.Screening) { "Screening '$title' failed at $stageDescription (target=$stageTarget)" }
+            if (logSteps) {
+                Fancam.info(Tags.Screening) { "Screening '$title' failed at $stageDescription (target=$stageTarget)" }
+            }
             failed = true
             onFail()
         }
 
-        Fancam.trace(Tags.Screening) { "Screening '$title' passed $stageDescription (target=$stageTarget)" }
+        if (logSteps) {
+            Fancam.trace(Tags.Screening) { "Screening '$title' passed $stageDescription (target=$stageTarget)" }
+        }
 
         stageIndex += 1
         return this
@@ -121,12 +129,16 @@ class Screening(
         }
 
         if (!passed) {
-            Fancam.info(Tags.Screening) { "Screening '$title' failed at $stageDescription (target=$stageTarget)" }
+            if (logSteps) {
+                Fancam.info(Tags.Screening) { "Screening '$title' failed at $stageDescription (target=$stageTarget)" }
+            }
             failed = true
             onFail()
         }
 
-        Fancam.trace(Tags.Screening) { "Screening '$title' passed $stageDescription (target=$stageTarget)" }
+        if (logSteps) {
+            Fancam.trace(Tags.Screening) { "Screening '$title' passed $stageDescription (target=$stageTarget)" }
+        }
 
         stageIndex += 1
         return this
