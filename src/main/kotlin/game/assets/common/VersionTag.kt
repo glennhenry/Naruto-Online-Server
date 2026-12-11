@@ -4,7 +4,7 @@ package game.assets.common
  * Regex for Naruto Online version tag, separating between the
  * major, minor, and build number.
  */
-val VersionTagRegex = """EN_NarutoAlpha(\d+).(\d+)Build(\d+)""".toRegex()
+val VersionTagRegex = """(?:EN|SP)_NarutoAlpha(\d+)\.(\d+)Build(\d+)""".toRegex()
 
 /**
  * Represent the version information of a particular

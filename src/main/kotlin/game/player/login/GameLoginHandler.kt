@@ -4,6 +4,7 @@ import encore.network.handler.FanchantHandler
 import encore.network.handler.HandlerContext
 import game.player.character.PlayerInfo
 import game.player.common.PlayerKey
+import game.player.view.PlayerScene
 import game.protocol.definition.NarutoFanchant
 import game.protocol.definition.ProtocolCmd
 import game.protocol.definition.cmdtype
@@ -15,8 +16,10 @@ class GameLoginHandler : FanchantHandler<NarutoFanchant<GameLoginRequest>> {
     override val fanchantType: String = cmdtype(ProtocolCmd.LOGIN)
 
     override suspend fun handle(ctx: HandlerContext<NarutoFanchant<GameLoginRequest>>) = with(ctx) {
+        val login = createLogin()
+        connection.put(PlayerScene.CONNECTION_KEY, PlayerScene(login.scene.toInt(), login.player.level))
         connection.write(
-            response(createLogin(), fanchant)
+            response(login, fanchant)
         )
     }
 

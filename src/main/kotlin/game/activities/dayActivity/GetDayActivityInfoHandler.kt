@@ -15,9 +15,7 @@ class GetDayActivityInfoHandler : FanchantHandler<NarutoFanchant<*>> {
     override suspend fun handle(ctx: HandlerContext<NarutoFanchant<*>>) = with(ctx) {
         connection.write(
             response(
-                GetDayActivityInfoResponse(
-                    dayActivityInfo = DayActivityInfo.dummy()
-                ), fanchant
+                GetDayActivityInfoResponse(), fanchant
             )
         )
     }

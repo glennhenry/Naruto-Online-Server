@@ -48,6 +48,9 @@ import game.player.friend.GetBlackListHandler
 import game.player.friend.GetFriendListHandler
 import game.player.honor.HonorSettingHandler
 import game.player.login.GameLoginHandler
+import game.player.view.ChangeSceneHandler
+import game.player.view.GetSceneTeleportInfoHandler
+import game.protocol.definition.readNarutoFrame
 import game.player.register.RecommendRoleNameHandler
 import game.player.register.RegisterHandler
 import game.player.view.GetNpcLocationHandler
@@ -163,7 +166,8 @@ fun main() = runBlocking {
     // initialize game server
     val gameStage = GameStage(
         host = Venue.encore.server.host,
-        port = Venue.encore.server.socketPort
+        port = Venue.encore.server.socketPort,
+        readFrame = ::readNarutoFrame
     ) {
         lifecycleHooks()
         fanchantGuides()
@@ -297,6 +301,8 @@ fun GameStageInitContext.handlers(serverContext: ServerContext) {
     handler(PingHandler())
     handler(GetPlayerViewListHandler())
     handler(GetNpcLocationHandler())
+    handler(ChangeSceneHandler())
+    handler(GetSceneTeleportInfoHandler())
     handler(GetCompleteTaskIdListHandler())
     handler(FightReconnectQueryHandler())
     handler(GetDungeonListHandler())
