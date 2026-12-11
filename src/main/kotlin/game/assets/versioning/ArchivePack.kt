@@ -39,14 +39,14 @@ class ArchivePack(xml: String, val version: VersionTag) {
         val result = mutableListOf<Archive>()
 
         for (archive in element.children()) {
-            val num = archive.requireAttr("num").toInt()
-            val id = archive.requireAttr("id").toInt()
+            val num = archive.attr("num").toInt()
+            val id = archive.attr("id").toInt()
             val path = AssetsPath(archive.attr("url") ?: "")
             val t = archive.attr("t")
 
             val items = mutableListOf<AssetsPath>()
             for (item in archive.children()) {
-                items.add(AssetsPath(item.requireAttr("url")))
+                items.add(AssetsPath(item.attr("url")))
             }
 
             result.add(Archive(num, id, path, t, items))

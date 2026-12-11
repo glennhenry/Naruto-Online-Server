@@ -29,22 +29,23 @@ class XmlNode(
     fun name(): String = name
 
     /**
+     * Get this node value or throw an error.
+     *
      * An `XmlNode` will not have a value if:
      * - Has one or more [children].
      * - Empty tag like `<element/>` or `<element></element>`
      * @return The node's text content if available.
+     * @throws IllegalStateException if node doesn't have value.
      */
-    fun value(): String? = value
-
-    /**
-     * Require [value] to not be `null`, otherwise throw an [IllegalStateException].
-     * @return The node's text content.
-     * @throws IllegalStateException
-     */
-    fun requireValue(): String = value ?: error(
+    fun value(): String = value ?: error(
         "Expected a value but got null from node '$name'; " +
                 "hasChildren=${children.isNotEmpty()}"
     )
+
+    /**
+     * Get this node value or `null`.
+     */
+    fun valueOrNull(): String? = value
 
     /**
      * e.g., `<element abc=1 def=2>` has value `{abc=1, def=2}`
@@ -89,43 +90,41 @@ class XmlNode(
     }
 
     /**
-     * Get the attribute identified by [name]
-     * @return The attribute's value as `String` or `null` if not found.
+     * Get the attribute identified by [name] or throw.
+     * @return The attribute's value as `String`
+     * @throws IllegalStateException if attribute is not found.
      */
-    fun attr(name: String): String? {
-        return attributes[name]
+    fun attr(name: String): String {
+        return attributes[name] ?: error(
+            "Expected attr '$name' but got null from node '${this.name}'; " +
+                    "attributes: [${attributes.entries.joinToString()}]"
+        )
     }
 
     /**
-     * Require [attr] of [name] to not be `null`, otherwise throw an [IllegalStateException].
-     * @return The attribute's value.
-     * @throws IllegalStateException
+     * Get the attribute identified by [name] or `null`
      */
-    fun requireAttr(name: String): String = attr(name) ?: error(
-        "Expected attr '$name' but got null from node '${this.name}'; " +
-                "attributes: [${attributes.entries.joinToString()}]"
-    )
-
+    fun attrOrNull(name: String): String = attr(name)
 
     /**
-     * Get a child node identified by its node tag name.
+     * Get a child node identified by its node tag name or throw.
      *
      * If there are multiple children of the same name, the first by
      * XML declaration order will be returned.
      *
      * @return The child node if exists.
+     * @throws IllegalStateException
      */
-    operator fun get(name: String): XmlNode? {
+    operator fun get(name: String): XmlNode {
         return children.firstOrNull { it.name == name }
+            ?: error("Expected a child of name '$name' but not found")
     }
 
     /**
-     * Require a child node of [name], otherwise throw an [IllegalStateException].
-     * @throws IllegalStateException
-     * @return The child node.
+     * Get a child node identified by its node tag name or `null`.
      */
-    fun requireGet(name: String): XmlNode {
-        return get(name) ?: error("Expected a child of name '$name' but not found")
+    fun getOrNull(name: String): XmlNode? {
+        return children.firstOrNull { it.name == name }
     }
 
     override fun toString(): String {
