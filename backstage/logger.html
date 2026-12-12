@@ -713,10 +713,10 @@
 
     // Trim indents
     // Used when log messages has multiple lines and the line
-    // contain at least 60 blank spaces (as per Fancam.INDENT)
-    function stripBaseIndent(message, baseIndent = 60) {
+    // contain at least 60 + 1 blank spaces (as per Fancam.INDENT)
+    function stripBaseIndent(message, baseIndent = 61) {
       const lines = message.split(/\r?\n/g);
-      if (lines.length <= 2) return lines;
+      if (lines.length < 2) return lines;
 
       const prefix = ' '.repeat(baseIndent);
       const restLines = lines.slice(1);
