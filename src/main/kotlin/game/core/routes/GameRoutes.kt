@@ -2,9 +2,9 @@ package game.core.routes
 
 import encore.fancam.Fancam
 import encore.route.RouteHandler
-import encore.venue.Venue
-import game.assets.common.BaseAssetsDir
+import game.assets.common.ClientAssets
 import io.ktor.http.*
+import io.ktor.server.application.*
 import io.ktor.server.http.content.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
@@ -12,12 +12,12 @@ import java.io.File
 
 class GameRoutes : RouteHandler {
     override fun Route.install() {
-        staticFiles("game", File("assets/game"))
+        staticFiles("game", ClientAssets.directory)
         get("/resource.cfg") {
-            call.respondFile(File("workspace/resource.cfg"))
+            call.respondFileOrNotFound(ClientAssets.catalog)
         }
         get("/entry.swf") {
-            call.respondFile(File("${BaseAssetsDir}/${Venue.custom.version}/entry.swf"))
+            call.respondFileOrNotFound(ClientAssets.entry)
         }
         get("/logincgi") {
             call.respond(HttpStatusCode.OK)
@@ -28,10 +28,22 @@ class GameRoutes : RouteHandler {
             call.respond("127.0.0.1")
         }
         get("/{rest...}") {
-            val rest = call.parameters.getAll("rest").orEmpty()
-            val version = rest.first()
-            val path = rest.drop(1).joinToString("/")
-            call.respondFile(File("$BaseAssetsDir/$version/$path"))
+            val path = call.parameters.getAll("rest").orEmpty().joinToString("/")
+            val assetsDir = ClientAssets.directory.canonicalFile
+            val asset = File(assetsDir, path).canonicalFile
+            if (asset.toPath().startsWith(assetsDir.toPath())) {
+                call.respondFileOrNotFound(asset)
+            } else {
+                call.respond(HttpStatusCode.NotFound)
+            }
         }
+    }
+}
+
+private suspend fun ApplicationCall.respondFileOrNotFound(file: File) {
+    if (file.isFile) {
+        respondFile(file)
+    } else {
+        respond(HttpStatusCode.NotFound)
     }
 }

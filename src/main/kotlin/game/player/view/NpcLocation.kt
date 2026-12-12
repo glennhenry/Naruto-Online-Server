@@ -1,6 +1,7 @@
 package game.player.view
 
 import game.player.common.Point
+import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 
@@ -15,8 +16,10 @@ data class NpcLocation(
     val isFight: Boolean,
     val path: List<Point>,
     val speed: Int,
-    val strongholdInfo: StrongholdCustomInfo,
-    val campNpcInfo: CampNpcInfo,
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val strongholdInfo: StrongholdCustomInfo? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val campNpcInfo: CampNpcInfo? = null,
     val cdTime: Int,
 ) {
     companion object {

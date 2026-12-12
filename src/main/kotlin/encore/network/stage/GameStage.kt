@@ -45,6 +45,7 @@ const val POLICY_FILE_RESPONSE =
 class GameStage(
     private val host: String,
     private val port: Int,
+    private val readFrame: (suspend (ByteReadChannel) -> ByteArray?)? = null,
     private val initBlock: GameStageInitContext.() -> Unit
 ) : Stage {
     private lateinit var gameStageScope: CoroutineScope
@@ -97,7 +98,8 @@ class GameStage(
                         outputChannel = socket.openWriteChannel(autoFlush = true),
                         remoteAddress = socket.remoteAddress.toString(),
                         onSend = { serverContext.playerLifecycleHandler.onSend(serverContext, it) },
-                        connectionScope = connectionScope
+                        connectionScope = connectionScope,
+                        readFrame = readFrame
                     )
                     activateConnection(connection)
                 }

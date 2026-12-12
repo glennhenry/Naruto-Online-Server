@@ -41,8 +41,9 @@ class ArchivePack(xml: String, val version: VersionTag) {
         for (archive in element.children()) {
             val num = archive.attr("num").toInt()
             val id = archive.attr("id").toInt()
-            val path = AssetsPath(archive.attr("url") ?: "")
-            val t = archive.attr("t")
+            val attributes = archive.attributes()
+            val path = attributes["url"]?.let(::AssetsPath)
+            val t = attributes["t"]
 
             val items = mutableListOf<AssetsPath>()
             for (item in archive.children()) {

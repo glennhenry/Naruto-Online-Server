@@ -18,7 +18,7 @@ class GetPlayerViewListHandler: FanchantHandler<NarutoFanchant<GetPlayerViewList
                 playerViewList = emptyList(),
                 teamMoveList = emptyList(),
                 selfTeam = null,
-                sceneId = 2015003
+                sceneId = fanchant.payload.sceneId
             ),fanchant)
         )
     }

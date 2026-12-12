@@ -1,6 +1,7 @@
 package game.activities.dayActivity
 
 import game.protocol.response.RetInfo
+import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 
@@ -8,5 +9,6 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class GetDayActivityInfoResponse(
     val ret: RetInfo = RetInfo(0, ""),
-    val dayActivityInfo: DayActivityInfo
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val dayActivityInfo: DayActivityInfo? = null
 )

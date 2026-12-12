@@ -12,8 +12,10 @@ import game.player.character.GetPlayerInfoRequest
 import game.player.login.GameLoginRequest
 import game.player.register.RecommendRoleNameRequest
 import game.player.register.RegisterRequest
+import game.player.view.ChangeSceneRequest
 import game.player.view.GetNpcLocationResquest
 import game.player.view.GetPlayerViewListRequest
+import game.player.view.UseSceneTeleportRequest
 import game.startup.login.LoginRequest
 import game.telemetry.ReportLog
 import java.io.DataInputStream
@@ -96,6 +98,10 @@ class NarutoFanchantGuide : FanchantGuide<SocketProtocol> {
             ProtocolCmd.CMD_PING -> null
             ProtocolCmd.GET_PLAYER_VIEW -> Protobuf.decode<GetPlayerViewListRequest>(bytes)
             ProtocolCmd.GET_NPC_LOCATION -> Protobuf.decode<GetNpcLocationResquest>(bytes)
+            ProtocolCmd.CHANGE_SCENE -> Protobuf.decode<ChangeSceneRequest>(bytes)
+            ProtocolCmd.GET_SCENE_TELEPORT_INFO -> null
+            ProtocolCmd.USE_SCENE_TELEPORT -> Protobuf.decode<UseSceneTeleportRequest>(bytes)
+            ProtocolCmd.PLAYER_GOHOME -> null
             ProtocolCmd.TASK_GET_HISTORY -> null
             ProtocolCmd.CMD_FIGHT_RECONNECT_QUERY -> null
             ProtocolCmd.GET_DUNGEON_LIST -> Protobuf.decode<GetDungeonListRequest>(bytes)

@@ -24,7 +24,8 @@ class DefaultConnection(
     private val outputChannel: ByteWriteChannel,
     private val remoteAddress: String,
     private val onSend: suspend (Connection) -> Unit,
-    override val connectionScope: CoroutineScope
+    override val connectionScope: CoroutineScope,
+    private val readFrame: (suspend (ByteReadChannel) -> ByteArray?)? = null
 ) : Connection {
     override val identity: ConnectionIdentity = ConnectionIdentity(remoteAddress = remoteAddress)
     private val storage = mutableMapOf<String, Any>()
@@ -38,6 +39,10 @@ class DefaultConnection(
      *   - A [ByteArray] containing the data that was read.
      */
     override suspend fun read(): Pair<Int, ByteArray> {
+        readFrame?.let { reader ->
+            val frame = reader(inputChannel) ?: return -1 to byteArrayOf()
+            return frame.size to frame
+        }
         val buffer = ByteArray(4096)
         val bytesRead = inputChannel.readAvailable(buffer, 0, buffer.size)
         if (bytesRead <= 0) return -1 to byteArrayOf()
