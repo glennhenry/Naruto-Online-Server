@@ -104,7 +104,7 @@ class XmlNode(
     /**
      * Get the attribute identified by [name] or `null`
      */
-    fun attrOrNull(name: String): String = attr(name)
+    fun attrOrNull(name: String): String? = attributes[name]
 
     /**
      * Get a child node identified by its node tag name or throw.
