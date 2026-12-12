@@ -1,0 +1,2 @@
+PortalDisabled = Portal unavailable
+CannotReturnKonoha = Can't return to Konoha

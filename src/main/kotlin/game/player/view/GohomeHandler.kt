@@ -2,6 +2,7 @@ package game.player.view
 
 import encore.network.handler.FanchantHandler
 import encore.network.handler.HandlerContext
+import game.i18n.Messages
 import game.protocol.definition.NarutoFanchant
 import game.protocol.definition.ProtocolCmd
 import game.protocol.definition.cmdtype
@@ -51,7 +52,7 @@ class GohomeHandler : FanchantHandler<NarutoFanchant<*>> {
                 )
             )
         } else {
-            GohomeResponse(ret = RetInfo(1, "No se pudo regresar a Konoha"))
+            GohomeResponse(ret = RetInfo(1, Messages.CannotReturnKonoha))
         }
         connection.write(response(result, fanchant))
     }

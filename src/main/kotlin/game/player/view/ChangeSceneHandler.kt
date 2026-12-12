@@ -2,6 +2,7 @@ package game.player.view
 
 import encore.network.handler.FanchantHandler
 import encore.network.handler.HandlerContext
+import game.i18n.Messages
 import game.player.common.Point
 import game.protocol.definition.NarutoFanchant
 import game.protocol.definition.ProtocolCmd
@@ -27,7 +28,7 @@ class ChangeSceneHandler : FanchantHandler<NarutoFanchant<ChangeSceneRequest>> {
             connection.put(PlayerScene.CONNECTION_KEY, currentScene.copy(id = portal.destinationSceneId))
             ChangeSceneResponse(RetInfo(0, ""), portal.destinationSceneId, portal.destination)
         } else {
-            ChangeSceneResponse(RetInfo(1, "Portal no disponible"))
+            ChangeSceneResponse(RetInfo(1, Messages.PortalDisabled))
         }
         connection.write(response(result, fanchant))
     }

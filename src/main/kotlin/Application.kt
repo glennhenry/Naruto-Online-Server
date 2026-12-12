@@ -42,6 +42,7 @@ import game.dungeon.GetRaidsStateHandler
 import game.gdpr.GetRoleHandler
 import game.gdpr.ReportGDPRCheckHandler
 import game.health.PlayerHeartBeatHandler
+import game.i18n.Messages
 import game.items.GetItemListHandler
 import game.others.PingHandler
 import game.player.character.GetPlayerInfoHandler
@@ -76,6 +77,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.modules.SerializersModule
 import org.bson.Document
+import java.io.File
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.concurrent.ConcurrentHashMap
@@ -196,6 +198,12 @@ fun main() = runBlocking {
     runningSince = TimeCenter.now()
 
     ClientAssets.checkAssets()
+
+    val languageCode = Venue.custom.version.substringBefore("_")
+    when (languageCode) {
+        "EN" -> Messages.init(File("translation/english.txt"))
+        "SP" -> Messages.init(File("translation/spanish.txt"))
+    }
 
     // install shutdown hook
     shutdownHook(appScope, serverSubunitScope, serverContext.subunits, servers)
