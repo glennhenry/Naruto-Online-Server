@@ -50,6 +50,7 @@ import game.player.honor.HonorSettingHandler
 import game.player.login.GameLoginHandler
 import game.player.view.ChangeSceneHandler
 import game.player.view.GetSceneTeleportInfoHandler
+import game.player.view.GohomeHandler
 import game.protocol.definition.readNarutoFrame
 import game.player.register.RecommendRoleNameHandler
 import game.player.register.RegisterHandler
@@ -303,6 +304,7 @@ fun GameStageInitContext.handlers(serverContext: ServerContext) {
     handler(GetNpcLocationHandler())
     handler(ChangeSceneHandler())
     handler(GetSceneTeleportInfoHandler())
+    handler(GohomeHandler())
     handler(GetCompleteTaskIdListHandler())
     handler(FightReconnectQueryHandler())
     handler(GetDungeonListHandler())

@@ -99,6 +99,7 @@ class NarutoFanchantGuide : FanchantGuide<SocketProtocol> {
             ProtocolCmd.GET_NPC_LOCATION -> Protobuf.decode<GetNpcLocationResquest>(bytes)
             ProtocolCmd.CHANGE_SCENE -> Protobuf.decode<ChangeSceneRequest>(bytes)
             ProtocolCmd.GET_SCENE_TELEPORT_INFO -> null
+            ProtocolCmd.PLAYER_GOHOME -> null
             ProtocolCmd.TASK_GET_HISTORY -> null
             ProtocolCmd.CMD_FIGHT_RECONNECT_QUERY -> null
             ProtocolCmd.GET_DUNGEON_LIST -> Protobuf.decode<GetDungeonListRequest>(bytes)
