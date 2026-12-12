@@ -23,7 +23,7 @@ import java.io.File
  *
  * @param decoded Decoded result of version map using [Amf].
  */
-class VersionMap(decoded: Map<String, Any>): GameDefinition {
+class VersionMap(decoded: Map<String, Any>) : GameDefinition {
     private val map = mutableMapOf<String, RemoteAssetsEntry>()
 
     /**
@@ -42,7 +42,7 @@ class VersionMap(decoded: Map<String, Any>): GameDefinition {
     init {
         decoded.forEach { (url, value) ->
             // one edge case where value is not a map, it's literally "version": "..."
-            if (value is ASObject) {
+            if (value is ASObject || value is Map<*, *>) {
                 val tag = VersionTag(requireNotNull(value["tag"]) {
                     "VersionMap creation error: tag null for value '$value'"
                 } as String)
