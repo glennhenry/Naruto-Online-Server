@@ -13,13 +13,13 @@ object ClientAssets {
     private val buildDirectory = File(assetsDir, Venue.custom.version)
     val entrySwf: File = File(buildDirectory, "entry.swf")
 
-    val resourceCfg: File by lazy {
+    val resourceCfg: File = run {
         // resource.cfg by default exist in the same directory as entry.swf
         val inBuildDir = File(buildDirectory, "resource.cfg")
 
         // if it is missing, try checking in the workspace
         if (!inBuildDir.isFile) {
-            File("workspace/resource.cfg")
+            return@run File("workspace/resource.cfg")
         }
         inBuildDir
     }
@@ -49,7 +49,9 @@ object ClientAssets {
  * Base CDN URL of Naruto Online only needed to download assets.
  */
 val BaseCdnUrl by lazy {
-    Venue.prepare()
+    if (!Venue.isInitialized()) {
+        Venue.prepare()
+    }
     Venue.custom.cdnUrl
 }
 
@@ -58,6 +60,8 @@ val BaseCdnUrl by lazy {
  * This path is before each assets' version tag.
  */
 val BaseAssetsDir by lazy {
-    Venue.prepare()
+    if (!Venue.isInitialized()) {
+        Venue.prepare()
+    }
     Venue.custom.assetsDir
 }
