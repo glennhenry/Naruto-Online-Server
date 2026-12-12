@@ -17,6 +17,9 @@ class GetItemListHandler : FanchantHandler<NarutoFanchant<*>> {
     override suspend fun handle(ctx: HandlerContext<NarutoFanchant<*>>) = with(ctx) {
         // must response non-null values
         // sending error != sending empty inventory
+        // Expose the original client shop entry independently of character progression.
+        connection.write(response(ShopMenuNotify(),
+            fanchant.copy(command = ProtocolCmd.CMD_ZONE_HUD_OPEN, serial = 0)))
         connection.write(
             response(
                 GetBagListResponse(
@@ -27,3 +30,9 @@ class GetItemListHandler : FanchantHandler<NarutoFanchant<*>> {
         )
     }
 }
+
+@kotlinx.serialization.Serializable
+private data class ShopMenuIcon(val type: Int = 8, val status: Int = 0, val openLevel: Int = 1)
+
+@kotlinx.serialization.Serializable
+private data class ShopMenuNotify(val type: Int = 1, val hudList: List<ShopMenuIcon> = listOf(ShopMenuIcon()))

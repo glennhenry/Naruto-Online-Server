@@ -314,6 +314,7 @@ fun GameStageInitContext.handlers(serverContext: ServerContext) {
     handler(GetDayActivityInfoHandler())
     handler(GetFriendListHandler())
     handler(PingHandler())
+    handler(game.shop.ShopHandler())
     handler(GetPlayerViewListHandler())
     handler(GetNpcLocationHandler())
     handler(ChangeSceneHandler())
