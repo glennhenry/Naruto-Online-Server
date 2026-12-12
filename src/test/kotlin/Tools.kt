@@ -84,6 +84,15 @@ object ExportResourceCfg {
  * Find your output in `workspace/output`.
  *
  * Run: `.\gradlew runTool -Ptool=EncodeResourceCfg`
+ *
+ * **Note: encoding back resource.cfg makes it incompatible for client.**
+ *
+ * Decoding resource.cfg into versionMap.json, editing it,
+ * then encoding it back to resource.cfg succeed if you verify by
+ * decoding the modified cfg back into versionMap.json, but fail
+ * if you use the modified resource.cfg against real client.
+ *
+ * The error was: "can't convert object to dictionary"
  */
 object EncodeResourceCfg {
     @JvmStatic
