@@ -47,6 +47,7 @@ import game.gdpr.ReportGDPRCheckHandler
 import game.health.PlayerHeartBeatHandler
 import game.i18n.Messages
 import game.items.GetItemListHandler
+import game.items.InventoryHandler
 import game.others.PingHandler
 import game.player.character.GetPlayerInfoHandler
 import game.player.friend.GetBlackListHandler
@@ -54,6 +55,7 @@ import game.player.friend.GetFriendListHandler
 import game.player.honor.HonorSettingHandler
 import game.player.login.GameLoginHandler
 import game.player.register.RecommendRoleNameHandler
+import game.player.register.CharacterStore
 import game.player.register.RegisterHandler
 import game.player.view.*
 import game.player.vip.GetVIPInfoHandler
@@ -108,6 +110,14 @@ fun main() = runBlocking {
         Fancam.info(Tags.Startup) {
             "Running server on ${colorizeSegmentFg(130, "production mode")} (developmentMode=false)"
         }
+    }
+
+    ClientAssets.checkAssets()
+
+    val languageCode = Venue.custom.version.substringBefore("_")
+    when (languageCode) {
+        "EN" -> Messages.init(File("translation/english.txt"))
+        "SP" -> Messages.init(File("translation/spanish.txt"))
     }
 
     // configure security
@@ -167,6 +177,8 @@ fun main() = runBlocking {
     logStartupInformation()
 
     // initialize game server
+    val characters = CharacterStore(mongoDatabase)
+    characters.ensureIndexes()
     val gameStage = GameStage(
         host = Venue.encore.server.host,
         port = Venue.encore.server.socketPort,
@@ -174,7 +186,7 @@ fun main() = runBlocking {
     ) {
         lifecycleHooks()
         fanchantGuides()
-        handlers(serverContext)
+        handlers(characters)
     }
 
     val servers = buildList<Stage> {
@@ -194,14 +206,6 @@ fun main() = runBlocking {
     println(EncoreIdentity.banner(GameIdentity))
     celebrate(LocalDate.now(SystemTimezone))
     runningSince = TimeCenter.now()
-
-    ClientAssets.checkAssets()
-
-    val languageCode = Venue.custom.version.substringBefore("_")
-    when (languageCode) {
-        "EN" -> Messages.init(File("translation/english.txt"))
-        "SP" -> Messages.init(File("translation/spanish.txt"))
-    }
 
     // install shutdown hook
     shutdownHook(appScope, serverSubunitScope, serverContext.subunits, servers)
@@ -289,7 +293,7 @@ fun GameStageInitContext.fanchantGuides() {
 }
 
 @OptIn(ExperimentalSerializationApi::class)
-fun GameStageInitContext.handlers(serverContext: ServerContext) {
+fun GameStageInitContext.handlers(characters: CharacterStore) {
     // register handlers
 
     handler(LoginHandler())
@@ -297,20 +301,21 @@ fun GameStageInitContext.handlers(serverContext: ServerContext) {
     handler(GetEncryptListHandler())
     handler(SysReportHandler())
     handler(ReportGDPRCheckHandler())
-    handler(GetRoleHandler())
+    handler(GetRoleHandler(characters))
     handler(RecommendRoleNameHandler())
-    handler(RegisterHandler())
+    handler(RegisterHandler(characters))
     handler(HonorSettingHandler())
     handler(PlayerHeartBeatHandler())
-    handler(GameLoginHandler())
-    handler(GetPlayerInfoHandler())
+    handler(GameLoginHandler(characters))
+    handler(GetPlayerInfoHandler(characters))
     handler(WishingLightQueryHandler())
     handler(GetActivityMainUIHandler())
     handler(OpenActivityHubHandler())
-    handler(GetItemListHandler())
+    handler(GetItemListHandler(characters))
+    InventoryHandler.commands.forEach { handler(InventoryHandler(it, characters)) }
     handler(GetVIPInfoHandler())
     handler(GetRaidsStateHandler())
-    handler(GetTaskInfoHandler())
+    handler(GetTaskInfoHandler(characters))
     handler(GetDayActivityInfoHandler())
     handler(GetFriendListHandler())
     handler(PingHandler())
@@ -320,8 +325,8 @@ fun GameStageInitContext.handlers(serverContext: ServerContext) {
     handler(GetSceneTeleportInfoHandler())
     handler(UseSceneTeleportHandler())
     handler(GohomeHandler())
-    handler(GetCompleteTaskIdListHandler())
+    handler(GetCompleteTaskIdListHandler(characters))
     handler(FightReconnectQueryHandler())
-    handler(GetDungeonListHandler())
+    handler(GetDungeonListHandler(characters))
     handler(GetBlackListHandler())
 }

@@ -8,6 +8,11 @@ import encore.serialization.Protobuf
 import encore.utils.startsWithBytes
 import game.dungeon.GetDungeonListRequest
 import game.gdpr.GetRoleRequest
+import game.items.EquipmentRequest
+import game.items.RosterRequest
+import game.items.StorageRequest
+import game.items.TaskRequest
+import game.items.UseItemRequest
 import game.player.character.GetPlayerInfoRequest
 import game.player.login.GameLoginRequest
 import game.player.register.RecommendRoleNameRequest
@@ -89,7 +94,15 @@ class NarutoFanchantGuide : FanchantGuide<SocketProtocol> {
             ProtocolCmd.CMD_ACTIVITY_WISHING_LIGHT_QUERY -> null
             ProtocolCmd.CMD_ACTIVITY_HUB_GET_MAIN_UI -> null
             ProtocolCmd.CMD_ACTIVITY_HUB_OPEN -> null
-            ProtocolCmd.GET_ITEM_LIST -> null
+            ProtocolCmd.TASK_GET_TASK_REWARD, ProtocolCmd.TASK_RECEIVE_TASK -> Protobuf.decode<TaskRequest>(bytes)
+            ProtocolCmd.EQUIP_OPERATION -> Protobuf.decode<EquipmentRequest>(bytes)
+            ProtocolCmd.USE_ITEM -> Protobuf.decode<UseItemRequest>(bytes)
+            ProtocolCmd.CMD_ZONE_GET_NINJA_STORAGE -> Protobuf.decode<StorageRequest>(bytes)
+            ProtocolCmd.NINJA_GET_STRENGTHEN_LIST -> Protobuf.decode<RosterRequest>(bytes)
+            ProtocolCmd.CHOOSE_FORMATION, ProtocolCmd.GET_EQUIPMENT_LIST, ProtocolCmd.CMD_ZONE_GET_NINJA_PACKAGE,
+            ProtocolCmd.NINJA_GET_NINJA_INFO -> Protobuf.decode<game.items.NinjaInfoRequest>(bytes)
+            ProtocolCmd.NINJA_GET_NINJA_TROOP,
+            ProtocolCmd.CMD_TITLE_GET_TITLE_LIST, ProtocolCmd.GET_ITEM_LIST -> null
             ProtocolCmd.VIP_GET_VIP_DETAIL -> null
             ProtocolCmd.GET_WIPE_OUT_STATE -> null
             ProtocolCmd.TASK_GET_ALL_TASK_INFO -> null

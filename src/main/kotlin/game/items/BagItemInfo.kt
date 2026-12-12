@@ -1,11 +1,14 @@
 package game.items
 
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class BagItemInfo(
     val commonItemInfo: CommonItemInfo,
-    val jadeInfo: JadeInfo,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val jadeInfo: JadeInfo? = null,
     val index: UInt
 ) {
     companion object {

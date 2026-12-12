@@ -5,6 +5,8 @@ import game.player.common.Point
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.protobuf.ProtoNumber
+import kotlinx.serialization.protobuf.ProtoIntegerType
+import kotlinx.serialization.protobuf.ProtoType
 
 @ExperimentalSerializationApi
 @Serializable
@@ -15,7 +17,7 @@ data class PlayerInfo(
     @ProtoNumber(4) val ninjia: UInt,
     @ProtoNumber(5) val location: Point,
     @ProtoNumber(6) val direction: UInt,
-    @ProtoNumber(7) val money: Long,
+    @ProtoNumber(7) @ProtoType(ProtoIntegerType.SIGNED) val money: Long,
     @ProtoNumber(8) val yuanbao: UInt,
     @ProtoNumber(9) val dianquan: UInt,
     @ProtoNumber(10) val level: UInt,

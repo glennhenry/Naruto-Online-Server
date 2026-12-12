@@ -1,7 +1,10 @@
 package game.items
 
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class EquipInfo(
     val id: UInt,
@@ -17,7 +20,7 @@ data class EquipInfo(
     val forgeLevel: Int,
     val inlayStone: List<BagStoneInfo>,
     val forgeSurmount: Int,
-    val protoFumoInfo: EquipFumoInfo,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val protoFumoInfo: EquipFumoInfo? = null,
 ) {
     companion object {
         fun dummy(id: UInt): EquipInfo {

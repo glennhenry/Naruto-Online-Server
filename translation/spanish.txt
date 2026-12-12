@@ -1,2 +1,7 @@
 PortalDisabled = Portal no disponible
 CannotReturnKonoha = No se pudo regresar a Konoha
+CharacterOrNameExists = El personaje o nombre ya existe
+CharacterRequired = Debes crear un personaje
+InvalidCharacterOrName = Personaje o nombre no válido
+LoginRequired = Debes iniciar sesión
+TaskOrEquipmentUnavailable = Misión o equipo no disponible

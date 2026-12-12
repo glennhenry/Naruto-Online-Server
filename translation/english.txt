@@ -1,2 +1,7 @@
 PortalDisabled = Portal unavailable
 CannotReturnKonoha = Can't return to Konoha
+CharacterOrNameExists = Character or name already exists
+CharacterRequired = Character required
+InvalidCharacterOrName = Invalid character or name
+LoginRequired = Login required
+TaskOrEquipmentUnavailable = Task or equipment unavailable

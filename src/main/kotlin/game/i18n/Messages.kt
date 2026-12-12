@@ -31,9 +31,15 @@ object Messages {
 
     private fun find(key: String): String {
         val value = translations[key] ?: key
-        Fancam.warn { "Key '$key' not found" }
+        if (key !in translations) Fancam.warn { "Key '$key' not found" }
         return value
     }
+
+    val CharacterOrNameExists: String get() = find("CharacterOrNameExists")
+    val CharacterRequired: String get() = find("CharacterRequired")
+    val InvalidCharacterOrName: String get() = find("InvalidCharacterOrName")
+    val LoginRequired: String get() = find("LoginRequired")
+    val TaskOrEquipmentUnavailable: String get() = find("TaskOrEquipmentUnavailable")
 
     val PortalDisabled: String get() = find("PortalDisabled")
     val CannotReturnKonoha: String get() = find("CannotReturnKonoha")

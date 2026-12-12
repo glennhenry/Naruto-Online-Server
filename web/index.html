@@ -89,8 +89,9 @@
     );
 
     function getUin() {
-      console.log("getUin called; returning 1")
-      return 1
+      // Local development profiles. UIN 1 keeps the original demo character.
+      const uin = Number(new URLSearchParams(window.location.search).get("uin"))
+      return Number.isInteger(uin) && uin > 0 && uin <= 2147483647 ? uin : 2
     }
 
     function getCookie(key) {

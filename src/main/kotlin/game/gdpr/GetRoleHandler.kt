@@ -2,13 +2,15 @@ package game.gdpr
 
 import encore.network.handler.FanchantHandler
 import encore.network.handler.HandlerContext
+import game.player.register.CharacterStore
 import game.protocol.definition.NarutoFanchant
 import game.protocol.definition.ProtocolCmd
 import game.protocol.definition.cmdtype
 import game.protocol.response.RetInfo
 import game.protocol.response.response
 
-class GetRoleHandler: FanchantHandler<NarutoFanchant<GetRoleRequest>> {
+@OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)
+class GetRoleHandler(private val characters: CharacterStore) : FanchantHandler<NarutoFanchant<GetRoleRequest>> {
     override val fanchantType: String = cmdtype(ProtocolCmd.CMD_GET_ROLE)
 
     override suspend fun handle(ctx: HandlerContext<NarutoFanchant<GetRoleRequest>>) = with(ctx) {
@@ -19,7 +21,7 @@ class GetRoleHandler: FanchantHandler<NarutoFanchant<GetRoleRequest>> {
         connection.write(
             response(
                 GetRoleResponse(
-                    ret = RetInfo(0, ""),
+                    ret = RetInfo(if (characters.find(fanchant) == null) -14001 else 0, ""),
                     gdprFlag = true, // unused
                     age = 18, // unused
                     region = 1, // unused

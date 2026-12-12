@@ -23,10 +23,12 @@ data class BagInfo(
     val skillBookList: List<CommonItemInfo>,
 ) {
     companion object {
-        fun dummy(): BagInfo {
+        fun dummy(): BagInfo = empty().copy(itemCellNum = 1u, item = listOf(BagItemInfo.dummy()))
+
+        fun empty(): BagInfo {
             return BagInfo(
-                itemCellNum = 1u,
-                item = listOf(BagItemInfo.dummy()),
+                itemCellNum = 40u,
+                item = emptyList(),
                 taskItem = emptyList(),
                 equip = emptyList(),
                 card = emptyList(),

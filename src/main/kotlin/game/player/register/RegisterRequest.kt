@@ -8,6 +8,6 @@ data class RegisterRequest(
     val name: String,
     val portrait: Int,
     val via: String,
-    val adTag: String?,
-    val inviterUinList: List<UInt>
+    val adTag: String? = null,
+    val inviterUinList: List<UInt> = emptyList()
 )
