@@ -1,5 +1,6 @@
 package game.assets.versioning
 
+import encore.definition.GameDefinition
 import flex.messaging.io.amf.ASObject
 import game.assets.amf.Amf
 import game.assets.common.AssetsPath
@@ -22,7 +23,7 @@ import java.io.File
  *
  * @param decoded Decoded result of version map using [Amf].
  */
-class VersionMap(decoded: Map<String, Any>) {
+class VersionMap(decoded: Map<String, Any>): GameDefinition {
     private val map = mutableMapOf<String, RemoteAssetsEntry>()
 
     /**

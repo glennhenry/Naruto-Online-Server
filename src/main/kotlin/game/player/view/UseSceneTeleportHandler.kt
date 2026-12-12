@@ -1,5 +1,6 @@
 package game.player.view
 
+import encore.definition.GameReference
 import encore.network.handler.FanchantHandler
 import encore.network.handler.HandlerContext
 import game.player.character.PlayerVipLevel
@@ -34,7 +35,7 @@ class UseSceneTeleportHandler : FanchantHandler<NarutoFanchant<UseSceneTeleportR
     override suspend fun handle(ctx: HandlerContext<NarutoFanchant<UseSceneTeleportRequest>>) = with(ctx) {
         val destSceneId = fanchant.payload.destSceneId
         val currentScene = connection.get(PlayerScene.CONNECTION_KEY) as? PlayerScene
-        val arrival = ScenePortals.arrivalPointIn(destSceneId)
+        val arrival = GameReference.get<ScenePortal>().arrivalPointIn(destSceneId)
         val result = if (currentScene != null && arrival != null) {
             connection.put(PlayerScene.CONNECTION_KEY, currentScene.copy(id = destSceneId))
             UseSceneTeleportResponse(

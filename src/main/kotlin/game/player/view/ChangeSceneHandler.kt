@@ -1,5 +1,6 @@
 package game.player.view
 
+import encore.definition.GameReference
 import encore.network.handler.FanchantHandler
 import encore.network.handler.HandlerContext
 import game.i18n.Messages
@@ -23,7 +24,7 @@ class ChangeSceneHandler : FanchantHandler<NarutoFanchant<ChangeSceneRequest>> {
         val request = fanchant.payload
         val currentScene = connection.get(PlayerScene.CONNECTION_KEY) as? PlayerScene
         val portal = currentScene?.takeIf { request.changeSceneType == PORTAL_CHANGE_TYPE }
-            ?.let { ScenePortals.availableIn(it).find { portal -> portal.id == request.portalId } }
+            ?.let { GameReference.get<ScenePortal>().availableIn(it).find { portal -> portal.id == request.portalId } }
         val result = if (currentScene != null && portal != null) {
             connection.put(PlayerScene.CONNECTION_KEY, currentScene.copy(id = portal.destinationSceneId))
             ChangeSceneResponse(RetInfo(0, ""), portal.destinationSceneId, portal.destination)

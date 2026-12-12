@@ -9,6 +9,7 @@ import encore.backstage.BackstageRoutes
 import encore.backstage.command.ExampleCommand
 import encore.backstage.command.core.*
 import encore.definition.GameReference
+import encore.definition.PlainDataSource
 import encore.fancam.Fancam
 import encore.fancam.Tags
 import encore.fancam.formatter.colorizeSegmentFg
@@ -31,6 +32,8 @@ import game.activities.OpenActivityHubHandler
 import game.activities.dayActivity.GetDayActivityInfoHandler
 import game.activities.wishingLantern.WishingLightQueryHandler
 import game.assets.common.ClientAssets
+import game.assets.format.XmlDataSource
+import game.assets.versioning.VersionMapLoader
 import game.battle.FightReconnectQueryHandler
 import game.core.context.RealContextFactory
 import game.core.context.ServerContext
@@ -50,18 +53,13 @@ import game.player.friend.GetBlackListHandler
 import game.player.friend.GetFriendListHandler
 import game.player.honor.HonorSettingHandler
 import game.player.login.GameLoginHandler
-import game.player.view.ChangeSceneHandler
-import game.player.view.GetSceneTeleportInfoHandler
-import game.player.view.GohomeHandler
-import game.protocol.definition.readNarutoFrame
 import game.player.register.RecommendRoleNameHandler
 import game.player.register.RegisterHandler
-import game.player.view.GetNpcLocationHandler
-import game.player.view.GetPlayerViewListHandler
-import game.player.view.UseSceneTeleportHandler
+import game.player.view.*
 import game.player.vip.GetVIPInfoHandler
 import game.protocol.NarutoFallbackHandler
 import game.protocol.definition.NarutoFanchantGuide
+import game.protocol.definition.readNarutoFrame
 import game.startup.login.LoginHandler
 import game.startup.others.GetEncryptListHandler
 import game.tasks.GetCompleteTaskIdListHandler
@@ -255,7 +253,11 @@ fun commandHandlers(fancam: OfficialFancam, serverContext: ServerContext) {
 
 fun gameReference() {
     GameReference.initialize {
-        // add()
+        add(PlainDataSource(ClientAssets.resourceCfg.path), VersionMapLoader())
+        add(
+            XmlDataSource("config/role/npc/scene/client_export_conf/PortalConfig.xml"),
+            ScenePortalLoader()
+        )
     }
 }
 
