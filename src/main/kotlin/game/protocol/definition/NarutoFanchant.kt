@@ -1,8 +1,9 @@
 package game.protocol.definition
 
+import encore.fancam.INDENT
 import encore.network.fanchant.Fanchant
 import encore.network.handler.FanchantHandler
-import encore.utils.support.className
+import encore.utils.toJsonString
 
 /**
  * Represent Naruto Online message.
@@ -50,9 +51,13 @@ data class NarutoFanchant<T>(
     override val type: String = cmdtype(command)
 
     override fun toString(): String {
-        return "NarutoFanchant(command=${cmdtype(command)}, serial=$serial, " +
-                "playerId=$playerId, serverId=$serverId, role=$role, " +
-                "payload=${payload.className()})"
+        return buildString {
+            appendLine("NarutoFanchant(")
+            appendLine("$INDENT   command=${cmdtype(command)}")
+            appendLine("$INDENT   serial=$serial | playerId=$playerId serverId=$serverId role=$role")
+            appendLine("$INDENT   payload=${payload?.toJsonString(INDENT.length + 2)}")
+            append("$INDENT )")
+        }
     }
 }
 
