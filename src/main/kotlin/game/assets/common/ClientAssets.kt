@@ -48,10 +48,16 @@ object ClientAssets {
 /**
  * Base CDN URL of Naruto Online only needed to download assets.
  */
-val BaseCdnUrl = Venue.custom.cdnUrl
+val BaseCdnUrl by lazy {
+    Venue.prepare()
+    Venue.custom.cdnUrl
+}
 
 /**
  * The base path for local assets directory.
  * This path is before each assets' version tag.
  */
-val BaseAssetsDir = Venue.custom.assetsDir
+val BaseAssetsDir by lazy {
+    Venue.prepare()
+    Venue.custom.assetsDir
+}

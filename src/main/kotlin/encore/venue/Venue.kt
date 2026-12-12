@@ -60,6 +60,8 @@ object Venue {
     val secret: SecretConfig
         get() = _secret ?: error("Venue config is not initialized yet. Must call Venue.prepare() first.")
 
+    private var isInitializing = false
+
     /**
      * Loads and validates configuration from `venue.xml` and `venue.secret.xml`.
      *
@@ -75,6 +77,11 @@ object Venue {
             Fancam.warn(Tags.Venue) { "Venue.prepare() called after initialization. Ignoring." }
             return
         }
+        if (isInitializing) {
+            Fancam.warn(Tags.Venue) { "Venue.prepare() has been called before, it is currently initializing." }
+            return
+        }
+        isInitializing = true
         Fancam.info(Tags.Venue) { "Loading venue.xml configuration" }
 
         val venueFile = File("venue.xml")
