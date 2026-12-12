@@ -1,5 +1,8 @@
 package encore.definition
 
+import java.io.File
+import java.io.InputStream
+
 /**
  * Provides access to static resources which stores the raw game data.
  *
@@ -8,6 +11,12 @@ package encore.definition
  *
  * It does not interpret the data; loaders such as [GameDataLoader]
  * are responsible for parsing it into [GameDefinition]s.
+ *
+ * Implementation does not have to implement every reading methods,
+ * they can simply skip it as long as the loader avoid using unimplemented
+ * methods.
+ *
+ * Use [PlainDataSource] for minimal, plain load over the resources.
  */
 interface GameDataSource {
     /**
@@ -24,4 +33,14 @@ interface GameDataSource {
      * Reads the raw content of this resource as a byte array.
      */
     fun readBytes(): ByteArray
+
+    /**
+     * Returns the file representation of the resource file.
+     */
+    fun asFile(): File
+
+    /**
+     * Returns the the resource as an input stream.
+     */
+    fun asInputStream(): InputStream
 }

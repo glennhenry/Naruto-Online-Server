@@ -6,6 +6,7 @@ import encore.definition.GameDefinition
 import encore.definition.GameReference
 import testUtils.assertDoesNotFail
 import java.io.File
+import java.io.InputStream
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -74,6 +75,14 @@ class IniDataSource(override val path: String) : GameDataSource {
 
     override fun readBytes(): ByteArray {
         return File(path).readBytes()
+    }
+
+    override fun asFile(): File {
+        TODO("Not yet implemented")
+    }
+
+    override fun asInputStream(): InputStream {
+        TODO("Not yet implemented")
     }
 }
 
