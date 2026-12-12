@@ -3,7 +3,7 @@ package game.assets.common
 import encore.venue.Venue
 import java.io.File
 
-internal object ClientAssets {
+object ClientAssets {
     val directory = File(BaseAssetsDir)
 
     val entry: File
@@ -12,7 +12,7 @@ internal object ClientAssets {
     val catalog: File by lazy {
         val versioned = File(buildDirectory, "resource.cfg")
         // Support the existing layout for the original English build.
-        if (!versioned.isFile && Venue.custom.version == "EN_NarutoAlpha9.62Build301") {
+        if (!versioned.isFile && Venue.custom.version.startsWith("EN_NarutoAlpha")) {
             File("workspace/resource.cfg")
         } else {
             versioned

@@ -18,7 +18,7 @@ import kotlinx.serialization.protobuf.ProtoNumber
  * The client disables the world map teleport button when both
  * vipFreeTimes and teleportItemCount are zero.
  */
-internal const val TELEPORT_FREE_TIMES = 99
+const val TELEPORT_FREE_TIMES = 99
 
 /**
  * Handles the world map instant teleport button (ProtocolCmd.USE_SCENE_TELEPORT).
@@ -74,7 +74,7 @@ private data class UseSceneTeleportResponse(
 
 @OptIn(ExperimentalSerializationApi::class)
 @Serializable
-internal data class TeleportLocation(
+data class TeleportLocation(
     @ProtoNumber(1) val scene: Int,
     @ProtoNumber(2) val x: Int,
     @ProtoNumber(3) val y: Int,

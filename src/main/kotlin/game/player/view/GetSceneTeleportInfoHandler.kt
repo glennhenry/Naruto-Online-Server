@@ -38,7 +38,7 @@ private data class GetSceneTeleportInfoResponse(
 
 @OptIn(ExperimentalSerializationApi::class)
 @Serializable
-internal data class SceneTeleportTimesInfo(
+data class SceneTeleportTimesInfo(
     @ProtoNumber(1) val vipLevel: PlayerVipLevel,
     @ProtoNumber(2) val vipFreeTimes: Int,
     @ProtoNumber(3) val teleportItemCount: Int

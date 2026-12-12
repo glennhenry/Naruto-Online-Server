@@ -7,13 +7,13 @@ import game.assets.versioning.ResourceCfg
 import game.player.common.Point
 import java.util.concurrent.ConcurrentHashMap
 
-internal data class PlayerScene(val id: Int, val level: UInt) {
+data class PlayerScene(val id: Int, val level: UInt) {
     companion object {
         const val CONNECTION_KEY = "playerScene"
     }
 }
 
-internal data class ScenePortal(
+data class ScenePortal(
     val id: UInt,
     val listId: UInt,
     val position: Point,
@@ -22,7 +22,7 @@ internal data class ScenePortal(
     val minimumLevel: UInt
 )
 
-internal object ScenePortals {
+object ScenePortals {
     private val byScene = ConcurrentHashMap<Int, List<ScenePortal>>()
     private val versionMap by lazy {
         runCatching {

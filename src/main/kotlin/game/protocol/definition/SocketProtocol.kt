@@ -10,7 +10,7 @@ private const val HEADER_SIZE = 38
 private const val MAX_PAYLOAD_SIZE = 16 * 1024 * 1024
 
 /** Read one complete message from the TCP stream. */
-internal suspend fun readNarutoFrame(input: ByteReadChannel): ByteArray? {
+suspend fun readNarutoFrame(input: ByteReadChannel): ByteArray? {
     val prefix = ByteArray(6)
     if (input.readAvailable(prefix, 0, 1) == -1) return null
 

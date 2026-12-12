@@ -16,15 +16,15 @@ import kotlinx.serialization.protobuf.ProtoNumber
  * Scene the HUD "gohome" button (Konoha logo) sends the player to:
  * Konoha Sur (2015002 per SceneCFG.xml).
  */
-internal const val GOHOME_SCENE_ID = 2015002
+const val GOHOME_SCENE_ID = 2015002
 
 /**
  * Fixed arrival point for the gohome button. The client displays position
  * divided by 10 (LocationView.updateText), so these values show up in the
  * HUD as "Konoha Sur (166,139)".
  */
-internal const val GOHOME_X = 1660
-internal const val GOHOME_Y = 1390
+const val GOHOME_X = 1660
+const val GOHOME_Y = 1390
 
 /**
  * Handles the HUD main button with the Konoha logo (ProtocolCmd.PLAYER_GOHOME).

@@ -42,7 +42,7 @@ data class ChangeSceneRequest(
 
 @OptIn(ExperimentalSerializationApi::class)
 @Serializable
-private data class ChangeSceneResponse(
+data class ChangeSceneResponse(
     @ProtoNumber(1) val ret: RetInfo,
     @ProtoNumber(2) val sceneId: Int = 0,
     @ProtoNumber(3) @EncodeDefault(EncodeDefault.Mode.NEVER) val bornPoint: Point? = null
