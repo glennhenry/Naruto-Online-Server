@@ -30,6 +30,7 @@ import game.activities.GetActivityMainUIHandler
 import game.activities.OpenActivityHubHandler
 import game.activities.dayActivity.GetDayActivityInfoHandler
 import game.activities.wishingLantern.WishingLightQueryHandler
+import game.assets.common.ClientAssets
 import game.battle.FightReconnectQueryHandler
 import game.core.context.RealContextFactory
 import game.core.context.ServerContext
@@ -193,6 +194,8 @@ fun main() = runBlocking {
     println(EncoreIdentity.banner(GameIdentity))
     celebrate(LocalDate.now(SystemTimezone))
     runningSince = TimeCenter.now()
+
+    ClientAssets.checkAssets()
 
     // install shutdown hook
     shutdownHook(appScope, serverSubunitScope, serverContext.subunits, servers)

@@ -26,7 +26,7 @@ object ScenePortals {
     private val byScene = ConcurrentHashMap<Int, List<ScenePortal>>()
     private val versionMap by lazy {
         runCatching {
-            ResourceCfg(ClientAssets.catalog).apply { decode() }.versionMap
+            ResourceCfg(ClientAssets.resourceCfg).apply { decode() }.versionMap
         }.onFailure { failure ->
             Fancam.warn { "Unable to load the scene portal catalog: ${failure.message}" }
         }.getOrNull()

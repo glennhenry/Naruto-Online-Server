@@ -12,12 +12,12 @@ import java.io.File
 
 class GameRoutes : RouteHandler {
     override fun Route.install() {
-        staticFiles("game", ClientAssets.directory)
+        staticFiles("game", ClientAssets.assetsDir)
         get("/resource.cfg") {
-            call.respondFileOrNotFound(ClientAssets.catalog)
+            call.respondFileOrNotFound(ClientAssets.resourceCfg)
         }
         get("/entry.swf") {
-            call.respondFileOrNotFound(ClientAssets.entry)
+            call.respondFileOrNotFound(ClientAssets.entrySwf)
         }
         get("/logincgi") {
             call.respond(HttpStatusCode.OK)
@@ -29,7 +29,7 @@ class GameRoutes : RouteHandler {
         }
         get("/{rest...}") {
             val path = call.parameters.getAll("rest").orEmpty().joinToString("/")
-            val assetsDir = ClientAssets.directory.canonicalFile
+            val assetsDir = ClientAssets.assetsDir.canonicalFile
             val asset = File(assetsDir, path).canonicalFile
             if (asset.toPath().startsWith(assetsDir.toPath())) {
                 call.respondFileOrNotFound(asset)

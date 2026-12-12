@@ -16,7 +16,21 @@ data class CustomConfig(
     /**
      * The current version of Naruto Online.
      * This affects the version of `resource.cfg` and `entry.swf`.
+     *
+     * e.g., `EN_NarutoAlpha9.64Build300`
      */
     @VenueKey("version")
-    val version: String = ""
+    val version: String,
+
+    /**
+     * Set the base directory where Naruto Online assets exist.
+     */
+    @VenueKey("assetsDir")
+    val assetsDir: String = "assets/game",
+
+    /**
+     * Base CDN URL of Naruto Online only needed to download assets.
+     */
+    @VenueKey("cdnUrl")
+    val cdnUrl: String = ""
 )

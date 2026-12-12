@@ -4,18 +4,6 @@ import encore.utils.ensureHttp
 import java.io.File
 
 /**
- * Base CDN URL of Naruto Online assets.
- * This is fixed for the EN version.
- */
-const val BaseCdnUrl = "cdnnarutoen-cst.oasgames.com"
-
-/**
- * The base path for local assets directory.
- * This path is before each assets' version tag.
- */
-const val BaseAssetsDir = "assets/game"
-
-/**
  * Representation of assets' path.
  *
  * It's independent of local assets directory, remote CDN URL, and
