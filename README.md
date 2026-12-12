@@ -10,14 +10,12 @@ Made with [Encore](https://github.com/glennhenry/Encore).
 
 # Progress
 
-As of now, we have successfully entered the game with our server. However, the world is still broken.
+As of now, we have successfully entered the game with our server. However, interactions are still broken.
 
-- We can move freely but the server is not tracking that
-- We can't perform any actions yet as almost everything results in empty view or error.
-- We don't know how to add NPCs. This includes adding portal to move between area.
-- We are basically stuck in the Hokage roof.
+- We can move freely without the server tracking that (only matter for multiplayer functions).
+- We can't perform any actions yet as almost everything results in empty view or system error.
 
-<img src="progress.png" alt="gameplay image" width=500/>
+<img src="progress.jpg" alt="gameplay image" width=500/>
 
 # Server Manual
 
