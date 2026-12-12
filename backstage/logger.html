@@ -711,18 +711,40 @@
       }
     }
 
+    // Trim indents
+    // Used when log messages has multiple lines and the line
+    // contain at least 60 blank spaces (as per Fancam.INDENT)
+    function stripBaseIndent(message, baseIndent = 60) {
+      const lines = message.split(/\r?\n/g);
+      if (lines.length <= 2) return lines;
+
+      const prefix = ' '.repeat(baseIndent);
+      const restLines = lines.slice(1);
+
+      // at least one line has the indent
+      const hasBaseIndent = restLines.some(line => line.startsWith(prefix));
+      if (!hasBaseIndent) return lines;
+
+      // only cut the indented line and keep the rest
+      return [
+        lines[0],
+        ...restLines.map(line => (line.startsWith(prefix) ? line.slice(baseIndent) : line))
+      ];
+    }
+
     function addLogMessage(log) {
       const logMsg = $(`<div class="logmsg"></div>`)
 
-      // trim indents
-      const msg = $(`<p class="message"></p>`)
-      for (const line of log.message.split(/\r?\n/g)) {
-        let indentTrimmed = line.replace(/[^\S\r\n]{10,}/g, '')
-        if (indentTrimmed.length > MAX_CHAR_PER_LINES) {
-          indentTrimmed = indentTrimmed.slice(0, 2985) + '... [TRUNCATED]';
+      const msg = $(`<p class="message"></p>`);
+      const lines = stripBaseIndent(log.message);
+
+      for (const line of lines) {
+        let finalLine = line;
+        if (line.length > MAX_CHAR_PER_LINES) {
+          finalLine = finalLine.slice(0, 2985) + '... [TRUNCATED]';
         }
 
-        msg.append($("<span></span>").text(indentTrimmed + "\n"))
+        msg.append($("<span></span>").text(finalLine + "\n"));
       }
 
       // add throwables
