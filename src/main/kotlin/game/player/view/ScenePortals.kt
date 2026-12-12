@@ -35,6 +35,39 @@ internal object ScenePortals {
     fun availableIn(scene: PlayerScene): List<ScenePortal> =
         byScene.computeIfAbsent(scene.id, ::load).filter { it.minimumLevel <= scene.level }
 
+    /**
+     * Destination scene id -> arrival point, built from the world map portal
+     * graph (PortalConfig.xml). Each PortalDefine lists the arrival
+     * coordinates inside its destination scene.
+     */
+    private val teleportArrivals: Map<Int, Point> by lazy { loadTeleportArrivals() }
+
+    /**
+     * Finds the arrival point used by the client when entering [destSceneId].
+     * Sourced from PortalConfig.xml, which covers every portal destination in
+     * the world map. Used by the instant teleport feature, which skips
+     * walking and changes scene directly on the client.
+     */
+    fun arrivalPointIn(destSceneId: Int): Point? = teleportArrivals[destSceneId]
+
+    private fun loadTeleportArrivals(): Map<Int, Point> {
+        val path = "config/role/npc/scene/client_export_conf/PortalConfig.xml"
+        val entry = versionMap?.getEntry(path) ?: return emptyMap()
+        return runCatching {
+            val file = entry.url.asFile(entry.tag.tag)
+            val config = XmlDataFormat(file).apply { decode() }
+            config.node.children().mapNotNull { portal ->
+                val attrs = portal.attributes()
+                val dest = attrs["destination_scene_id"]?.toIntOrNull() ?: return@mapNotNull null
+                val x = attrs["point_x"]?.toUIntOrNull() ?: return@mapNotNull null
+                val y = attrs["point_y"]?.toUIntOrNull() ?: return@mapNotNull null
+                dest to Point(x, y)
+            }.toMap()
+        }.onFailure { failure ->
+            Fancam.warn { "Unable to load the teleport portal graph: ${failure.message}" }
+        }.getOrDefault(emptyMap())
+    }
+
     private fun load(sceneId: Int): List<ScenePortal> {
         val path = "config/role/npc/scene/npccfg_scene${sceneId}.xml"
         val entry = versionMap?.getEntry(path) ?: return emptyList()

@@ -56,6 +56,7 @@ import game.player.register.RecommendRoleNameHandler
 import game.player.register.RegisterHandler
 import game.player.view.GetNpcLocationHandler
 import game.player.view.GetPlayerViewListHandler
+import game.player.view.UseSceneTeleportHandler
 import game.player.vip.GetVIPInfoHandler
 import game.protocol.NarutoFallbackHandler
 import game.protocol.definition.NarutoFanchantGuide
@@ -304,6 +305,7 @@ fun GameStageInitContext.handlers(serverContext: ServerContext) {
     handler(GetNpcLocationHandler())
     handler(ChangeSceneHandler())
     handler(GetSceneTeleportInfoHandler())
+    handler(UseSceneTeleportHandler())
     handler(GohomeHandler())
     handler(GetCompleteTaskIdListHandler())
     handler(FightReconnectQueryHandler())

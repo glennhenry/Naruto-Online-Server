@@ -21,7 +21,7 @@ class GetSceneTeleportInfoHandler : FanchantHandler<NarutoFanchant<*>> {
             retInfo = RetInfo(0, ""),
             timesInfo = SceneTeleportTimesInfo(
                 vipLevel = PlayerVipLevel.PROTO_PLAYER_VIP_LEVEL_NONE,
-                vipFreeTimes = 0,
+                vipFreeTimes = TELEPORT_FREE_TIMES,
                 teleportItemCount = 0
             )
         )
@@ -38,7 +38,7 @@ private data class GetSceneTeleportInfoResponse(
 
 @OptIn(ExperimentalSerializationApi::class)
 @Serializable
-private data class SceneTeleportTimesInfo(
+internal data class SceneTeleportTimesInfo(
     @ProtoNumber(1) val vipLevel: PlayerVipLevel,
     @ProtoNumber(2) val vipFreeTimes: Int,
     @ProtoNumber(3) val teleportItemCount: Int
