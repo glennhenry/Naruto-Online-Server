@@ -52,6 +52,24 @@
   </div>
 
   <script>
+
+    // Defined before embedding Flash: startup errors are useful too.
+    var clientLogQueue = [];
+    var clientLogSending = false;
+    window.narutoClientLog = function (line) {
+      if (clientLogQueue.length >= 2000) clientLogQueue.shift();
+      clientLogQueue.push(new Date().toISOString() + '\t' + String(line));
+    };
+    setInterval(function () {
+      if (clientLogSending || !clientLogQueue.length) return;
+      var batch = clientLogQueue.splice(0, 100).join('\n');
+      clientLogSending = true;
+      fetch('/__client-log', {
+        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: batch.slice(0, 250000)
+      }).catch(function () {}).then(function () { clientLogSending = false; });
+    }, 500);
+
     var flashvars = {
       zone_id: "HK",
       time: new Date().getTime(),
@@ -103,6 +121,39 @@
         swfobject.removeSWF("narutool");
       })
     });
+  </script>
+  <script>
+    // Auto-reload when the server restarts.
+    //
+    // The server exposes GET /__boot, which returns a boot id that changes on
+    // every server start (and only responds once the game socket is listening).
+    // We remember the boot id we first saw and, if it later changes, reload the
+    // page so the Flash client reconnects to the fresh server. This works even
+    // when this tab is in the background, unlike an external Ctrl+R hack.
+    (function () {
+      var knownBootId = null;
+
+      function checkBoot() {
+        fetch('/__boot', { cache: 'no-store' })
+          .then(function (r) {
+            if (r.status !== 200) return null; // server still starting -> not ready
+            return r.text();
+          })
+          .then(function (id) {
+            if (!id) return;
+            if (knownBootId === null) { knownBootId = id; return; }
+            if (id !== knownBootId) { location.reload(); }
+          })
+          .catch(function () { /* server down or restarting; retry on next tick */ });
+      }
+
+      setInterval(checkBoot, 3000);
+      // Re-check immediately when the user comes back to this tab, so a restart
+      // that happened while it was hidden is noticed right away.
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) checkBoot();
+      });
+    })();
   </script>
 </body>
 

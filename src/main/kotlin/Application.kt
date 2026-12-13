@@ -38,6 +38,7 @@ import game.battle.FightReconnectQueryHandler
 import game.core.context.RealContextFactory
 import game.core.context.ServerContext
 import game.core.mongo.RuntimeMongoCollections
+import game.core.routes.ServerStatus
 import game.core.routes.GameRoutes
 import game.core.routes.fileRoutes
 import game.dungeon.GetDungeonListHandler
@@ -186,6 +187,8 @@ fun main() = runBlocking {
         server.initialize(appScope, serverContext)
         server.start()
     }
+
+    ServerStatus.markSocketReady()
 
     // starts accepting terminal input
     acceptsTerminalInput(appScope, backstageToken)

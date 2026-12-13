@@ -32,6 +32,14 @@ class GameRoutes : RouteHandler {
             val assetsDir = ClientAssets.assetsDir.canonicalFile
             val asset = File(assetsDir, path).canonicalFile
             if (asset.toPath().startsWith(assetsDir.toPath())) {
+                // Serve an optional instrumented copy without modifying original assets.
+                val overrides = File("workspace/client-overrides").canonicalFile
+                val override = File(overrides, path).canonicalFile
+                if (override.toPath().startsWith(overrides.toPath()) && override.isFile) {
+                    call.response.headers.append(HttpHeaders.CacheControl, "no-store")
+                    call.respondFile(override)
+                    return@get
+                }
                 call.respondFileOrNotFound(asset)
             } else {
                 call.respond(HttpStatusCode.NotFound)
