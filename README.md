@@ -4,9 +4,7 @@
 
 Server emulator for Naruto Online EN version.
 
-*This project tries to reconstruct the game server-side behavior. Client files and assets are not included.*
-
-Made with [Encore](https://github.com/glennhenry/Encore).
+*This project tries to construct the game server-side behavior. Client files and assets are not included.*
 
 # Progress
 
@@ -16,6 +14,18 @@ As of now, we have successfully entered the game with our server. However, inter
 - We can't perform any actions yet as almost everything results in empty view or system error.
 
 <img src="progress.jpg" alt="gameplay image" width=500/>
+
+# Contributing
+
+Thank you for your consideration to contribute to this project.
+
+Currently, this repository does not accept any outside contributions.
+
+It is a personal project that I do in my free time as a hobby. I don't necessarily aim to complete features as quickly as possible. I would like to take my time to enjoy it at my own pace.
+
+I'm more than happy if you have an interest. You are welcome to fork the repository to independently continue the development in your own way, for your usage.
+
+Issues and discussions are also open if you want to ask certain questions.
 
 # Server Manual
 
