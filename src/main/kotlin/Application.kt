@@ -278,7 +278,8 @@ fun GameStageInitContext.lifecycleHooks() {
         val pid = connection.playerId
         if (pid != UndeterminedIdentity) {
             serverContext.subunits.presence.markOffline(pid)
-            serverContext.subunits.account.updateLastActivity(pid, TimeCenter.now())
+            // TODO implement registration and account before updating last activity
+            // serverContext.subunits.account.updateLastActivity(pid, TimeCenter.now())
             serverContext.contextRegistry.getContext(pid)
                 ?.subunits
                 ?.disband(PlayerScope(pid))
