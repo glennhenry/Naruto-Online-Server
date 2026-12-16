@@ -3,27 +3,46 @@ package game.protocol.response
 import encore.serialization.Protobuf
 import game.protocol.TeaCipher
 import game.protocol.definition.NarutoFanchant
+import game.protocol.definition.ProtocolCmd
 import java.io.ByteArrayOutputStream
 import java.io.DataOutputStream
+
+/**
+ * Use this key to store packet serial number on player's Connection storage.
+ */
+const val PacketSerialKey = "serialkey"
+
+/**
+ * Helper function for handler to directly response to a request
+ * using the same command as the request and serial number.
+ *
+ * Pass the [fanchant] from handler directly.
+ */
+inline fun <reified T> response(
+    payload: T?, fanchant: NarutoFanchant<*>,
+    type: Int = 0, encrypt: Boolean = false
+): ByteArray {
+    return response(payload, fanchant.command, fanchant.serial, type, encrypt)
+}
 
 /**
  * Helper function to construct server response for client.
  *
  * This involves packaging the given payload of ProtoBuf format
- * and optionally encrypting them. The [fanchant] reference is
- * also needed to write the packet wire details.
+ * and optionally encrypting them.
  *
  * @param T Type of payload, should be ProtoBuf data class which is
  *          marked with `@Serializable`.
  * @param payload The payload.
- * @param fanchant Fanchant object received from handler context.
+ * @param command The target command of this response.
+ * @param serial Serial number of packet, usually the order.
  * @param type Optional type number for client. This is typically only
  *             used for specific messages.
  * @param encrypt Whether to encrypt the payload. Server should only encrypt
  *                a particular message when the client is informed.
  */
 inline fun <reified T> response(
-    payload: T?, fanchant: NarutoFanchant<*>,
+    payload: T?, command: ProtocolCmd, serial: Int,
     type: Int = 0, encrypt: Boolean = false
 ): ByteArray {
     val outputBytes = ByteArrayOutputStream()
@@ -42,8 +61,8 @@ inline fun <reified T> response(
     }
 
     output.writeInt(pbBytes.size)
-    output.writeInt(fanchant.command.id.toInt())
-    output.writeInt(fanchant.serial)
+    output.writeInt(command.id.toInt())
+    output.writeInt(serial)
     output.writeInt(type)
 
     // client expects the header to be 38 bytes

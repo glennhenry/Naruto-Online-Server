@@ -98,7 +98,7 @@ Server response structure is similar.
 ```
 
 - In the payload, every response message should have `ret` or `retInfo` which is a field that provides error code and error message to client. This is optional — error code should be 0 if there is not error.
-- The `type` seems to be an identifier for which action the server wants the client to perform. Certain responses or server-initiated message doesn't have payload, and the type represent a client action.
+- The `type` is still undiscovered currently.
 - The 20 dummy bytes is required as per client expectation.
 
 ### Command System
