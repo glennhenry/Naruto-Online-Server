@@ -28,10 +28,7 @@ class ScenePortal(
         byScene.computeIfAbsent(scene.id, ::load).filter { it.minimumLevel <= scene.level }
 
     /**
-     * Finds the arrival point used by the client when entering [destSceneId].
-     * Sourced from PortalConfig.xml, which covers every portal destination in
-     * the world map. Used by the instant teleport feature, which skips
-     * walking and changes scene directly on the client.
+     * Find the arrival point for teleporting to [destSceneId].
      */
     fun arrivalPointIn(destSceneId: Int): Point? = teleportArrivals[destSceneId]
 
@@ -78,24 +75,23 @@ data class ScenePortalData(
 /**
  * Loader for [ScenePortal].
  *
- * Destination scene id -> arrival point, built from the world map portal
- * graph (PortalConfig.xml). Each PortalDefine lists the arrival
- * coordinates inside its destination scene.
+ * - Read the sourced `PortalConfig.xml` to define the arrival point
+ *   while teleporting to a particular scene. It picks the last portal
+ *   by the order it is defined in the XML.
  */
 class ScenePortalLoader : GameDataLoader {
     override fun produce(source: GameDataSource): List<GameDefinition> {
-        val map = runCatching {
-            val config = XmlDataFormat(source.asFile()).apply { decode() }
-            config.node.children().mapNotNull { portal ->
-                val attrs = portal.attributes()
-                val dest = attrs["destination_scene_id"]?.toIntOrNull() ?: return@mapNotNull null
-                val x = attrs["point_x"]?.toUIntOrNull() ?: return@mapNotNull null
-                val y = attrs["point_y"]?.toUIntOrNull() ?: return@mapNotNull null
-                dest to Point(x, y)
-            }.toMap()
-        }.onFailure { failure ->
-            Fancam.warn { "Unable to load the teleport portal graph: ${failure.message}" }
-        }.getOrDefault(emptyMap())
+        val map = mutableMapOf<Int, Point>()
+        val config = XmlDataFormat(source.asFile()).apply { decode() }
+
+        config.node.children().groupBy { it.attr("destination_scene_id") }
+            .forEach { [destinationSceneId, node] ->
+                val selectedPortal = node.last()
+                map[destinationSceneId.toInt()] = Point(
+                    x = selectedPortal.attr("point_x").toUInt(),
+                    y = selectedPortal.attr("point_y").toUInt()
+                )
+            }
 
         return listOf(ScenePortal(map))
     }

@@ -42,6 +42,7 @@ export default defineConfig({
         { label: "Flow", slug: "flow" },
         { label: "File Formats", slug: "file-format" },
         { label: "Tools", slug: "tools" },
+        { label: "World", slug: "world" },
       ],
     }),
   ],
