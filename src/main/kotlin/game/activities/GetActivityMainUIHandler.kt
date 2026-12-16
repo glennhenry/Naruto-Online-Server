@@ -9,7 +9,9 @@ import game.player.character.HudType
 import game.protocol.definition.NarutoFanchant
 import game.protocol.definition.ProtocolCmd
 import game.protocol.definition.cmdtype
+import game.protocol.response.PacketSerialKey
 import game.protocol.response.response
+import game.protocol.response.serial
 
 class GetActivityMainUIHandler : FanchantHandler<NarutoFanchant<*>> {
     override val fanchantType: String = cmdtype(ProtocolCmd.CMD_ACTIVITY_HUB_GET_MAIN_UI)
@@ -32,7 +34,7 @@ class GetActivityMainUIHandler : FanchantHandler<NarutoFanchant<*>> {
                     unopenedList = unopenedList()
                 ),
                 command = ProtocolCmd.CMD_ZONE_HUD_OPEN,
-                serial = 1,
+                serial = connection.serial(),
             )
         )
     }
