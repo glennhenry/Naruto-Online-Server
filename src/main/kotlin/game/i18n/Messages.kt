@@ -30,9 +30,11 @@ object Messages {
     }
 
     private fun find(key: String): String {
-        val value = translations[key] ?: key
-        Fancam.warn { "Key '$key' not found" }
-        return value
+        val value = translations[key]
+        if (value == null) {
+            Fancam.warn { "Key '$key' not found" }
+        }
+        return value ?: key
     }
 
     val PortalDisabled: String get() = find("PortalDisabled")
