@@ -9,4 +9,4 @@ import kotlinx.serialization.Serializable
  * appropriate error code. Use the error code 0 if no error occured.
  */
 @Serializable
-data class RetInfo(val code: Int, val msg: String)
+data class RetInfo(val code: Int = 0, val msg: String = "success")

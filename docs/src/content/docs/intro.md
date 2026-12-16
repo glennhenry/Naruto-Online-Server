@@ -85,6 +85,10 @@ Packet wire representation details:
 [N bytes] payload bytes
 ```
 
+:::note
+In `SocketProtocol`, `clientMessage` is the message sent to the server and `serverMessage` is the expected message response from the server. There is also `clientData` — this isn't sent to the server, but kept in client exclusively for temporary storage. One usage is including `clientData` during `sendMessage` call and accessing the same data after a response is received.
+:::
+
 Server response structure is similar.
 
 ```

@@ -8,6 +8,7 @@ import encore.serialization.Protobuf
 import encore.utils.startsWithBytes
 import game.dungeon.GetDungeonListRequest
 import game.gdpr.GetRoleRequest
+import game.others.Pong
 import game.player.character.GetPlayerInfoRequest
 import game.player.login.GameLoginRequest
 import game.player.register.RecommendRoleNameRequest
@@ -95,7 +96,7 @@ class NarutoFanchantGuide : FanchantGuide<SocketProtocol> {
             ProtocolCmd.TASK_GET_ALL_TASK_INFO -> null
             ProtocolCmd.GET_DAY_ACTIVITY_INFO -> null
             ProtocolCmd.GET_FRIEND_LIST -> null
-            ProtocolCmd.CMD_PING -> null
+            ProtocolCmd.CMD_PING -> Protobuf.decode<Pong>(bytes)
             ProtocolCmd.GET_PLAYER_VIEW -> Protobuf.decode<GetPlayerViewListRequest>(bytes)
             ProtocolCmd.GET_NPC_LOCATION -> Protobuf.decode<GetNpcLocationResquest>(bytes)
             ProtocolCmd.CHANGE_SCENE -> Protobuf.decode<ChangeSceneRequest>(bytes)
