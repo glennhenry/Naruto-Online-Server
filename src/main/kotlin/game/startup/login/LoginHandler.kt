@@ -1,28 +1,23 @@
 package game.startup.login
 
-import encore.fancam.Fancam
 import encore.network.handler.FanchantHandler
 import encore.network.handler.HandlerContext
+import game.core.context.ServerContext
+import game.player.common.PlayerKey
+import game.protocol.ConnectionPlayerKey
 import game.protocol.definition.NarutoFanchant
 import game.protocol.definition.ProtocolCmd
 import game.protocol.definition.cmdtype
+import game.protocol.playerIdKey
 import game.protocol.response.response
 
 /**
  * Handles [LoginRequest] message.
  */
-class LoginHandler : FanchantHandler<NarutoFanchant<LoginRequest>> {
+class LoginHandler(private val serverContext: ServerContext) : FanchantHandler<NarutoFanchant<LoginRequest>> {
     override val fanchantType: String = cmdtype(ProtocolCmd.PT_LOGIN)
 
     override suspend fun handle(ctx: HandlerContext<NarutoFanchant<LoginRequest>>) = with(ctx) {
-        Fancam.info {
-            "Login request by playerId=${fanchant.playerId} " +
-                    "of serverId=${fanchant.serverId} " +
-                    "with role=${fanchant.role}." +
-                    "skey=${fanchant.payload.skey}," +
-                    "seperateSkey=${fanchant.payload.seperateSkey},"
-        }
-
         connection.write(
             response(
                 // timestamp from this response isn't used
@@ -32,5 +27,17 @@ class LoginHandler : FanchantHandler<NarutoFanchant<LoginRequest>> {
                 encrypt = false
             )
         )
+
+        // TODO consult accountrepository to retrieve username
+        connection.updateIdentity(
+            playerId = playerIdKey(fanchant.playerId, fanchant.serverId),
+            username = "noname"
+        )
+        connection.put(
+            ConnectionPlayerKey,
+            PlayerKey.fromInt(fanchant.playerId, fanchant.serverId, fanchant.role)
+        )
+
+        serverContext.playerLifecycleHandler.onIdentified(serverContext, connection)
     }
 }

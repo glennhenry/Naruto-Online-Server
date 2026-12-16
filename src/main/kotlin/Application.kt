@@ -263,8 +263,13 @@ fun gameReference() {
 
 fun GameStageInitContext.lifecycleHooks() {
     // register player lifecycle hooks...
+    hook(PlayerLifecycle.OnIdentified, "On identified") { serverContext, connection ->
+        // right after LoginHandler
+        serverContext.subunits.presence.markOnline(connection.playerId)
+    }
 
-    hook(PlayerLifecycle.OnReceive, "Update activity") { serverContext, connection ->
+    hook(PlayerLifecycle.OnReceive, "Update activity (PING)") { serverContext, connection ->
+        // onReceive is only fired during PING, which mean player is already identified
         serverContext.subunits.presence.updateLastActivity(connection.playerId)
     }
 
@@ -292,7 +297,7 @@ fun GameStageInitContext.fanchantGuides() {
 fun GameStageInitContext.handlers(serverContext: ServerContext) {
     // register handlers
 
-    handler(LoginHandler())
+    handler(LoginHandler(serverContext))
     handler(NarutoFallbackHandler())
     handler(GetEncryptListHandler())
     handler(SysReportHandler())
@@ -302,7 +307,7 @@ fun GameStageInitContext.handlers(serverContext: ServerContext) {
     handler(RegisterHandler())
     handler(HonorSettingHandler())
     handler(PlayerHeartBeatHandler())
-    handler(GameLoginHandler())
+    handler(GameLoginHandler(serverContext))
     handler(GetPlayerInfoHandler())
     handler(WishingLightQueryHandler())
     handler(GetActivityMainUIHandler())
@@ -313,7 +318,7 @@ fun GameStageInitContext.handlers(serverContext: ServerContext) {
     handler(GetTaskInfoHandler())
     handler(GetDayActivityInfoHandler())
     handler(GetFriendListHandler())
-    handler(PingHandler())
+    handler(PingHandler(serverContext))
     handler(GetPlayerViewListHandler())
     handler(GetNpcLocationHandler())
     handler(ChangeSceneHandler())

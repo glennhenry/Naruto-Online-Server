@@ -135,8 +135,6 @@ class GameStage(
                         break
                     }
 
-                    serverContext.playerLifecycleHandler.onReceive(serverContext, connection)
-
                     // start handle
                     var (fanchantType, handlerName) = "[Undetermined]" to "[None]"
                     val elapsed = measureTimeMillis {

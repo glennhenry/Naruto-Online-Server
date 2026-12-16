@@ -4,6 +4,7 @@ import encore.fancam.INDENT
 import encore.network.fanchant.Fanchant
 import encore.network.handler.FanchantHandler
 import encore.utils.toJsonString
+import game.player.common.PlayerKey
 
 /**
  * Represent Naruto Online message.
@@ -58,6 +59,18 @@ data class NarutoFanchant<T>(
             appendLine("$INDENT   payload=${payload?.toJsonString(INDENT.length + 2)}")
             append("$INDENT )")
         }
+    }
+
+    /**
+     * Build [PlayerKey] that represent player's identity
+     * of this packet's sender.
+     */
+    fun playerKey(): PlayerKey {
+        return PlayerKey(
+            uin = playerId.toUInt(),
+            roleId = role.toUInt(),
+            svrId = serverId.toUInt()
+        )
     }
 }
 
