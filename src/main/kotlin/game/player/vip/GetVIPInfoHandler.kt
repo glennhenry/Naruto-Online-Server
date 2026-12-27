@@ -7,10 +7,12 @@ import game.protocol.definition.NarutoFanchant
 import game.protocol.definition.ProtocolCmd
 import game.protocol.definition.cmdtype
 import game.protocol.response.response
+import kotlinx.serialization.ExperimentalSerializationApi
 
 class GetVIPInfoHandler : FanchantHandler<NarutoFanchant<*>> {
     override val fanchantType: String = cmdtype(ProtocolCmd.VIP_GET_VIP_DETAIL)
 
+    @ExperimentalSerializationApi
     override suspend fun handle(ctx: HandlerContext<NarutoFanchant<*>>) = with(ctx) {
         connection.write(
             response(

@@ -54,7 +54,7 @@ You can also run the server from IntelliJ IDE run plugin on `Application.kt`.
 
 ## Build
 
-To build the server, simply run the `build.bat/sh` script. Relevant assets will be copied and output will be in `deploy/`. Run the deployment server using `java -jar narutool-server.jar`.
+To build the server, simply run the `build.bat/sh` script. Relevant assets will be copied and output will be in `deploy/`. Run the deployment server using `java -jar naruto-server.jar`.
 
 For manual build:
 
@@ -73,7 +73,7 @@ Every variables can be overriden from OS environment variables. For example, in 
 ```ps1
 $env:ENCORE_DEVMODE = "false"
 $env:ENCORE_SERVER_HOST = "127.0.0.1"
-java -jar narutool-server.jar
+java -jar naruto-server.jar
 ```
 
 More information in [Venue.kt](https://github.com/glennhenry/Encore/blob/main/src/main/kotlin/encore/venue/Venue.kt)

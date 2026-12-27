@@ -22,22 +22,23 @@ application {
 
 ktor {
     fatJar {
-        archiveFileName.set("narutool-server.jar")
+        archiveFileName.set("naruto-server.jar")
     }
 }
 
 tasks.withType<ShadowJar> {
-    archiveFileName.set("encore.jar")
+    archiveFileName.set("naruto-server.jar")
     destinationDirectory.set(file("deploy"))
     manifest {
         attributes["Main-Class"] = "ApplicationKt"
     }
 }
 
-val copyGameAssets = tasks.register<Copy>("copyGameAssets") {
-    from("assets")
-    into("deploy/assets")
-}
+// copy assets manually
+//val copyGameAssets = tasks.register<Copy>("copyGameAssets") {
+//    from("assets")
+//    into("deploy/assets")
+//}
 
 val copyBackstageAssets = tasks.register<Copy>("copyBackstageAssets") {
     from("backstage")
@@ -56,7 +57,6 @@ val copyVenueSecret = tasks.register<Copy>("copyVenueSecret") {
 
 tasks.shadowJar {
     finalizedBy(copyBackstageAssets)
-    finalizedBy(copyGameAssets)
     finalizedBy(copyVenue)
     finalizedBy(copyVenueSecret)
 }

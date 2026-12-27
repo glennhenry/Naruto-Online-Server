@@ -1,8 +1,10 @@
 package game.dungeon
 
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.protobuf.ProtoNumber
 
+@ExperimentalSerializationApi
 @Serializable
 enum class GetDungeonListType(val id: Int) {
     @ProtoNumber(1) PROTO_GET_DUNGEON_LIST_TYPE_ALL(1),

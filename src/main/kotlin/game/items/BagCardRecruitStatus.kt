@@ -1,7 +1,9 @@
 package game.items
 
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.protobuf.ProtoNumber
 
+@ExperimentalSerializationApi
 enum class BagCardRecruitStatus(val id: Int) {
     @ProtoNumber(1)
     PROTO_BAG_CARD_RECRUIT_STATUS_CANNT(1),

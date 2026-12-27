@@ -2,9 +2,11 @@ package game.player.vip
 
 import game.player.character.PlayerVipLevel
 import game.protocol.response.RetInfo
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 
 // also known as medal (genin, chunin, jonin) medal
+@ExperimentalSerializationApi
 @Serializable
 data class GetVIPInfoResponse(
     val retInfo: RetInfo = RetInfo(0, ""),
