@@ -263,9 +263,10 @@ fun gameReference() {
 
 fun GameStageInitContext.lifecycleHooks() {
     // register player lifecycle hooks...
+
     hook(PlayerLifecycle.OnIdentified, "On identified") { serverContext, connection ->
         // right after LoginHandler
-        serverContext.subunits.presence.markOnline(connection.playerId)
+        serverContext.subunits.presence.markOnline(connection.playerId, connection)
     }
 
     hook(PlayerLifecycle.OnReceive, "Update activity (PING)") { serverContext, connection ->

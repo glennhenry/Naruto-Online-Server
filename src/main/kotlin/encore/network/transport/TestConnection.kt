@@ -108,6 +108,10 @@ class TestConnection(
         storage.clear()
     }
 
+    override fun peekStorage(limit: Int): List<Pair<String, Any>> {
+        return storage.toList().take(limit)
+    }
+
     override suspend fun shutdown() {
         clearStorage()
         incoming.close()

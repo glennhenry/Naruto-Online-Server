@@ -117,6 +117,14 @@ interface Connection {
     fun clearStorage()
 
     /**
+     * Retrieve the contents of the storage limited to [limit] of values.
+     * Used for debugging.
+     *
+     * @return List containing pairs of key to value.
+     */
+    fun peekStorage(limit: Int = 20): List<Pair<String, Any>>
+
+    /**
      * Closes the connection and performs clean-up.
      */
     suspend fun shutdown()

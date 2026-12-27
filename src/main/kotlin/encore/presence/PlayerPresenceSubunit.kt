@@ -2,6 +2,8 @@ package encore.presence
 
 import encore.fancam.Fancam
 import encore.fancam.Tags
+import encore.network.lifecycle.PlayerLifecycle
+import encore.network.transport.Connection
 import encore.network.transport.UndeterminedIdentity
 import encore.subunit.Subunit
 import encore.subunit.scope.ServerScope
@@ -10,13 +12,14 @@ import game.core.mongo.collection.PlayerId
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * Server subunit for tracking players presence status.
+ * Server subunit for tracking players presence status by their
+ * connection to the socket server.
  *
  * This is used for:
+ * - Finding connection details like playerId or username.
  * - Tracking player's activity such as whether they are online or offline.
  * - Get the last active time of a player.
- *
- * Typically, player presence is determined from the network activity of the socket server.
+ * - Peek through player's connection internal storage.
  */
 class PlayerPresenceSubunit : Subunit<ServerScope> {
     private val onlinePlayers = ConcurrentHashMap<String, PlayerPresence>()
@@ -27,17 +30,24 @@ class PlayerPresenceSubunit : Subunit<ServerScope> {
      * Does nothing if:
      * - the player is already online
      * - `playerId` is equal to [UndeterminedIdentity]
+     *
+     * This isn't called manually anywhere, but within one of the
+     * [PlayerLifecycle] hook to get access to the player's connection.
+     *
+     * @param playerId PlayerId
+     * @param connection Player's connection.
      */
-    fun markOnline(playerId: PlayerId) {
+    fun markOnline(playerId: PlayerId, connection: Connection) {
         if (playerId == UndeterminedIdentity) {
             Fancam.warn { "markOnline: Undetermined identity won't be marked online" }
             return
         }
         val now = TimeCenter.now()
         onlinePlayers[playerId] = PlayerPresence(
-            playerId = playerId,
+            connectionIdentity = connection.identity,
             onlineSince = now,
             lastNetworkActivity = now,
+            peekStorage = { connection.peekStorage(it) }
         )
         Fancam.trace(Tags.Presence) { "PlayerId $playerId is now online" }
     }

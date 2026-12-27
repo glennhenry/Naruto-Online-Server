@@ -117,6 +117,10 @@ class DefaultConnection(
         storage.clear()
     }
 
+    override fun peekStorage(limit: Int): List<Pair<String, Any>> {
+        return storage.toList().take(limit)
+    }
+
     /**
      * Shutdown the connection which cancels the [connectionScope].
      *

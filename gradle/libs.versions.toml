@@ -1,10 +1,10 @@
 [versions]
 kotlin = "2.5.0"
-ktor = "3.6.2"
+ktor = "3.6.3"
 slf4j-noop = "2.0.19"
 bcrypt = "1.0.9"
-kotlin-mongodb = "5.16.0"
-bson-kotlinx = "5.16.0"
+kotlin-mongodb = "5.17.0"
+bson-kotlinx = "5.17.0"
 
 [libraries]
 # --- Kotlin ---

@@ -126,7 +126,7 @@ class GameStage(
         connection.connectionScope.launch {
             try {
                 loop@ while (isActive) {
-                    val (bytesRead, data) = connection.read()
+                    val [bytesRead, data] = connection.read()
                     if (bytesRead <= 0) break@loop
 
                     if (data.startsWithBytes(POLICY_FILE_REQUEST.toByteArray())) {
@@ -136,7 +136,7 @@ class GameStage(
                     }
 
                     // start handle
-                    var (fanchantType, handlerName) = "[Undetermined]" to "[None]"
+                    var [fanchantType, handlerName] = "[Undetermined]" to "[None]"
                     val elapsed = measureTimeMillis {
                         val result = handleFanchant(connection, data)
                         fanchantType = result.first
@@ -229,7 +229,7 @@ class GameStage(
         }
 
         // Allow only one interpretation of the fanchant, if there is multiple
-        val (chosenGuide, fanchant) = matched.firstOrNull()
+        val [chosenGuide, fanchant] = matched.firstOrNull()
             ?: run {
                 val guide = allRounderFanchantGuide
                 val chant = allRounderFanchant(data)
