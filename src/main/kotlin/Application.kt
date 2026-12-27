@@ -57,6 +57,7 @@ import game.player.login.GameLoginHandler
 import game.player.register.RecommendRoleNameHandler
 import game.player.register.RegisterHandler
 import game.player.view.*
+import game.player.view.movement.MoveHandler
 import game.player.vip.GetVIPInfoHandler
 import game.protocol.NarutoFallbackHandler
 import game.protocol.definition.NarutoFanchantGuide
@@ -335,4 +336,5 @@ fun GameStageInitContext.handlers(serverContext: ServerContext) {
     handler(FightReconnectQueryHandler())
     handler(GetDungeonListHandler())
     handler(GetBlackListHandler())
+    handler(MoveHandler())
 }

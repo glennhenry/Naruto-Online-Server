@@ -17,6 +17,7 @@ import game.player.view.ChangeSceneRequest
 import game.player.view.GetNpcLocationResquest
 import game.player.view.GetPlayerViewListRequest
 import game.player.view.UseSceneTeleportRequest
+import game.player.view.movement.PlayerMoveRequest
 import game.startup.login.LoginRequest
 import game.telemetry.ReportLog
 import java.io.DataInputStream
@@ -107,6 +108,7 @@ class NarutoFanchantGuide : FanchantGuide<SocketProtocol> {
             ProtocolCmd.CMD_FIGHT_RECONNECT_QUERY -> null
             ProtocolCmd.GET_DUNGEON_LIST -> Protobuf.decode<GetDungeonListRequest>(bytes)
             ProtocolCmd.CMD_FRIEND_GET_BLACK_LIST -> null
+            ProtocolCmd.REQ_MOVE_TO -> Protobuf.decode<PlayerMoveRequest>(bytes)
             else -> {
                 Fancam.warn {
                     "Discovered unrecognized commandId: '${decoded.commandId}'"

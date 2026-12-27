@@ -29,3 +29,24 @@ For teleporation, the server needs to consult `PortalConfig.xml` that contains e
 :::note
 As of now, our server reads `PortalConfig.xml` from top to bottom and simply pick the last location that come. This is still inaccurate, for example, teleporting to Final Valley should spawn you from the south portal.
 :::
+
+### Coordinate
+
+Naruto Online set a coordinate in the world. This can be seen in top right next to the map name.
+
+The coordinate system that is shown is divided by 10. In other word, if your position is showing {83,81}, it actually means {830,810}, where the last added decimal place typically does not differ visually (only inside the client engine).
+
+### Movement
+
+When player click a point in the world, unless that point is the current position, the command `SelfMoveToPixcelCommand` will be fired.
+
+The handler will be `PlayerMoveExecuter`. Under the hood, it also check things like:
+
+- Player ability to move; if player is under a team and is not leader, they can't move.
+- Pathfinding.
+
+Afterward, it fires the command `RequestSelfMoveToCommand`, which is executed by `PlayerProtoExecuter`. It then makes a `REQ_MOVE_TO` request to the server. The server receives the payload `ProtoPlayerMoveRequest` that contains a list that has the point of movement source and destination.
+
+It isn't necessary for the server to return back any response.
+
+In multiplayer condition, the server should share the movement to all players in the scene.
