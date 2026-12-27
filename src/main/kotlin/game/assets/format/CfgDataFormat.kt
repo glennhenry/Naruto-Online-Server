@@ -18,8 +18,9 @@ import java.util.zip.InflaterInputStream
  * Exception: some CFG are uncompressed and contains Amf3 payload directly.
  * This class supports that too.
  *
- * - Call [decode] before usage.
- * - Gain access to the Amf dictionary via [get].
+ * - Call [decode] before any usage.
+ * - Gain access to the Amf dictionary via [get] and [dictionary].
+ * - [asString] output decoded Amf dictionary as String.
  * - [exportToFile] output decoded Amf dictionary in
  *   JSON representation to the given `directoryPath`.
  */
@@ -77,6 +78,10 @@ class CfgDataFormat(private val file: File) : DataFormat {
      * Retrieve the original Amf3 dictionary from the decoded file.
      */
     fun dictionary(): Map<String, Any> = map
+
+    override fun asString(): String {
+        return map.toJsonString()
+    }
 
     override fun exportToFile(directoryPath: String) {
         File(directoryPath).mkdirs()

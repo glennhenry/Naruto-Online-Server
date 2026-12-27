@@ -6,6 +6,7 @@ import encore.utils.xml.XmlUtils
 import game.assets.common.ResourceDecodeStatus
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.nio.charset.Charset
 import java.util.zip.DeflaterOutputStream
 import java.util.zip.InflaterInputStream
 import javax.xml.parsers.DocumentBuilderFactory
@@ -15,9 +16,9 @@ import javax.xml.parsers.DocumentBuilderFactory
  *
  * The XML data found in Naruto Online assets is Zlib-compressed XML.
  *
- * - Call [decode] before usage.
- * - Gain access to the XML data via [node].
- * - [exportToFile] **re-read** the file and output decoded XML representation
+ * - Gain access to the XML data using [node]. Call [decode] before using this.
+ * - [asString] read the file and output decoded XML representation.
+ * - [exportToFile] read the file and output decoded XML representation
  *   in the given `directoryPath`.
  */
 class XmlDataFormat(private val file: File) : DataFormat {
@@ -59,6 +60,16 @@ class XmlDataFormat(private val file: File) : DataFormat {
         } finally {
             status = ResourceDecodeStatus.DecodeCompleted
         }
+    }
+
+    override fun asString(): String {
+        val bf = ByteArrayOutputStream()
+        InflaterInputStream(file.inputStream().buffered()).use { input ->
+            bf.buffered().use { output ->
+                input.copyTo(output)
+            }
+        }
+        return bf.toString(Charset.defaultCharset())
     }
 
     override fun exportToFile(directoryPath: String) {

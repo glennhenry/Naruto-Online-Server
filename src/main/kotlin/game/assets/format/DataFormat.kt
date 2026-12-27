@@ -12,20 +12,29 @@ package game.assets.format
  * may implement dedicated class to provide strong typing and
  * a more specific APIs.
  *
- * - [decode]: Decode the file. Each format may have different encoding scheme.
- * - [exportToFile]: Export the file in the decoded representation.
+ * - [decode]: Decode the format.
+ * - [asString]: Return the decoded content as a String.
+ * - [exportToFile]: Export the decoded content into file.
  */
 interface DataFormat {
     /**
-     * Decode the file.
+     * Decode the format.
      *
-     * Should do the necessary post operation such as
+     * Implementation may add file input to the constructor and this
+     * method decodes it.
+     *
+     * It may also do the necessary post operation such as
      * populating local variables for APIs.
      */
     fun decode()
 
     /**
-     * Export the file.
+     * Return the decoded content as String.
+     */
+    fun asString(): String
+
+    /**
+     * Export the format into file.
      *
      * @param directoryPath The directory path where the file will be saved to.
      *                      The original filename will be re-used.

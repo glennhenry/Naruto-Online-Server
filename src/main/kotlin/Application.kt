@@ -40,6 +40,7 @@ import game.core.context.ServerContext
 import game.core.mongo.RuntimeMongoCollections
 import game.core.routes.GameRoutes
 import game.core.routes.fileRoutes
+import game.devtools.ToolsRoute
 import game.dungeon.GetDungeonListHandler
 import game.dungeon.GetRaidsStateHandler
 import game.gdpr.GetRoleHandler
@@ -143,6 +144,9 @@ fun main() = runBlocking {
             fileRoutes()
             with(BackstageRoutes(serverContext, backstageToken)) { install() }
             with(GameRoutes()) { install() }
+            if (Venue.encore.devMode) {
+                with(ToolsRoute()) { install() }
+            }
         }
     }.start()
 

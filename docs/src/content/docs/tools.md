@@ -22,3 +22,15 @@ However, implementing devtools is such a chore:
 Instead, we can write interfaces to the tools as a form of tests. The `Tools.kt` in our server code of test package should contain all the tests.
 
 The `Tools.kt` interface is temporary — ideally a devtools with UI should be implemented in the future.
+
+### Tools Route
+
+We also have tool to decode file from browser and directly showing it by hitting the endpoint `/decode`. For example, `127.0.0.1:8080/decode?name=ArenaBadgeCFG.xml` to invoke search on assets file `ArenaBadgeCFG.xml`, decode the file, and return the result.
+
+This only works for XML and CFG format, not SWF. The goal is to create a way for quick file content lookup without copy-pasting file to workspace, running a separate gradle task, and without exporting the file.
+
+:::note
+It may take a while as it scans the entire assets directory.
+
+The route is only activated in development mode.
+:::
