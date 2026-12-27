@@ -4,7 +4,7 @@ import encore.backstage.command.Command
 import encore.backstage.command.types.Argument
 import encore.backstage.command.types.ArgumentInputs
 import encore.backstage.command.types.CommandResult
-import encore.utils.toJsonString
+import encore.serialization.toJsonString
 import encore.venue.Venue
 import game.core.context.ServerContext
 

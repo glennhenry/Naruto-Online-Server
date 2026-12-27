@@ -5,7 +5,7 @@ import encore.definition.GameDataSource
 import encore.definition.GameDefinition
 import encore.fancam.Fancam
 import encore.serialization.toAny
-import encore.utils.jsonPrettyPrinter
+import encore.serialization.jsonPrettyPrinter
 import encore.venue.Venue
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.JsonElement

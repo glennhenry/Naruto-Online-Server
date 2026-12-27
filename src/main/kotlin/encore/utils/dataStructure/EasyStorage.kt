@@ -1,7 +1,7 @@
 package encore.utils.dataStructure
 
 import encore.utils.support.className
-import encore.utils.toJsonString
+import encore.serialization.toJsonString
 
 /**
  * A globally available key-value pair storage made for

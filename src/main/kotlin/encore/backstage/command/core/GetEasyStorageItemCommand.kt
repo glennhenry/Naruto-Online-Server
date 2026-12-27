@@ -7,7 +7,7 @@ import encore.backstage.command.types.ArgumentType
 import encore.backstage.command.types.CommandResult
 import encore.utils.dataStructure.EasyStorage
 import encore.utils.support.className
-import encore.utils.toJsonString
+import encore.serialization.toJsonString
 import game.core.context.ServerContext
 
 /**

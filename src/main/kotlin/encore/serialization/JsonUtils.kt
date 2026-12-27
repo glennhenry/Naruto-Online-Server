@@ -1,5 +1,6 @@
 package encore.serialization
 
+import encore.fancam.Fancam
 import flex.messaging.io.amf.ASObject
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.InternalSerializationApi
@@ -161,6 +162,122 @@ fun reflectToJson(
                 put(name, value.toJsonElement(useReflection, visited))
             }
         }
+    }
+}
+
+val jsonPrettyPrinter = Json {
+    prettyPrint = true
+    prettyPrintIndent = "  "
+    encodeDefaults = true
+}
+
+/**
+ * Converts this into a pretty formatted JSON String.
+ *
+ * It relies on **reflection** to support any kind of values.
+ * It is typically used for structured logging or debugging
+ * in combination with the [Fancam] logger.
+ *
+ * @param preIndent Pre-indent size typically used to maintain alignment
+ *                  in multi-lines message.
+ * @param maxWidth The maximum width for each line, added with [preIndent].
+ */
+fun Any.toJsonString(preIndent: Int = 0, maxWidth: Int = 120): String {
+    val jsonElement = toJsonElement(useReflection = true)
+    val output = StringBuilder()
+    val initialIndent = " ".repeat(preIndent)
+
+    fun render(
+        element: JsonElement,
+        depth: Int,
+        currentColumn: Int,
+    ): String {
+        val indent = initialIndent + "  ".repeat(depth)
+        val nextIndent = initialIndent + "  ".repeat(depth + 1)
+
+        val compact = compactJson(element)
+
+        // Primitives, empty containers
+        if (element !is JsonObject && element !is JsonArray) {
+            return compact
+        }
+        if ((element is JsonObject && element.isEmpty()) ||
+            (element is JsonArray && element.isEmpty())
+        ) {
+            return compact
+        }
+
+        val canCompact = when (element) {
+            is JsonObject, JsonArray -> true
+            else -> false
+        }
+
+        if (canCompact && currentColumn + compact.length <= maxWidth) {
+            return compact
+        }
+
+        return when (element) {
+            is JsonObject -> buildString {
+                append("{\n")
+
+                element.entries.forEachIndexed { index, (key, value) ->
+                    append(nextIndent)
+                    append(JsonPrimitive(key))
+                    append(": ")
+                    append(
+                        render(
+                            value,
+                            depth + 1,
+                            nextIndent.length + JsonPrimitive(key).toString().length + 2
+                        )
+                    )
+
+                    if (index != element.size - 1) append(",")
+                    append("\n")
+                }
+
+                append(indent)
+                append("}")
+            }
+
+            is JsonArray -> buildString {
+                append("[\n")
+
+                element.forEachIndexed { index, value ->
+                    append(nextIndent)
+                    append(render(value, depth + 1, nextIndent.length))
+
+                    if (index != element.size - 1) append(",")
+                    append("\n")
+                }
+
+                append(indent)
+                append("]")
+            }
+        }
+    }
+
+    output.append(render(jsonElement, 0, preIndent))
+    return output.toString()
+}
+
+fun compactJson(element: JsonElement): String {
+    return when (element) {
+        is JsonObject -> element.entries.joinToString(
+            prefix = "{",
+            postfix = "}",
+            separator = ", "
+        ) { (key, value) ->
+            "${JsonPrimitive(key)}: ${compactJson(value)}"
+        }
+
+        is JsonArray -> element.joinToString(
+            prefix = "[",
+            postfix = "]",
+            separator = ", "
+        ) { compactJson(it) }
+
+        else -> element.toString()
     }
 }
 

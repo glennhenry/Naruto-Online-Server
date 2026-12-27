@@ -3,7 +3,7 @@ package game.protocol.definition
 import encore.fancam.INDENT
 import encore.network.fanchant.Fanchant
 import encore.network.handler.FanchantHandler
-import encore.utils.toJsonString
+import encore.serialization.toJsonString
 import game.player.common.PlayerKey
 
 /**

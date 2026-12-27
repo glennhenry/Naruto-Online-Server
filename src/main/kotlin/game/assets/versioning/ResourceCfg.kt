@@ -5,7 +5,7 @@ import encore.fancam.INDENT
 import encore.serialization.toAmfValue
 import encore.time.millisFormatInSeconds
 import encore.utils.formatSizeInMb
-import encore.utils.jsonPrettyPrinter
+import encore.serialization.jsonPrettyPrinter
 import game.assets.amf.Amf
 import game.assets.common.ResourceDecodeStatus
 import game.assets.common.VersionTag
