@@ -207,12 +207,7 @@ fun Any.toJsonString(preIndent: Int = 0, maxWidth: Int = 120): String {
             return compact
         }
 
-        val canCompact = when (element) {
-            is JsonObject, JsonArray -> true
-            else -> false
-        }
-
-        if (canCompact && currentColumn + compact.length <= maxWidth) {
+        if (currentColumn + compact.length <= maxWidth) {
             return compact
         }
 
