@@ -30,6 +30,7 @@ import game.Globals
 import game.activities.GetActivityMainUIHandler
 import game.activities.OpenActivityHubHandler
 import game.activities.dayActivity.GetDayActivityInfoHandler
+import game.activities.signIn.SignInGetInfoHandler
 import game.activities.wishingLantern.WishingLightQueryHandler
 import game.assets.common.ClientAssets
 import game.assets.format.XmlDataSource
@@ -339,4 +340,5 @@ fun GameStageInitContext.handlers(serverContext: ServerContext) {
     handler(GetBlackListHandler())
     handler(MoveHandler())
     handler(BathQueryHandler())
+    handler(SignInGetInfoHandler())
 }
