@@ -115,6 +115,7 @@ class NarutoFanchantGuide : FanchantGuide<SocketProtocol> {
             ProtocolCmd.SIGNIN_GET_INFO -> null
             ProtocolCmd.BEFALL_DUNGEON_QUERY_INFO -> null
             ProtocolCmd.CMD_NEW_EXPEDITION_OPEN_UI -> null
+            ProtocolCmd.GET_EXAM_INFO -> null
             else -> {
                 Fancam.warn {
                     "Discovered unrecognized commandId: '${decoded.commandId}'"

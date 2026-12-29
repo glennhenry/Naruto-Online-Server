@@ -4,13 +4,13 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class NinjaExamInfo(
-    val maxStage: UInt,
-    val currStage: UInt,
-    val totalExp: UInt,
-    val freeCount: UInt,
-    val raidsTime: UInt,
-    val myRank: UInt,
-    val totalMoney: UInt
+    val maxStage: UInt = 1u,
+    val currStage: UInt = 1u,
+    val totalExp: UInt = 0u,
+    val freeCount: UInt = 0u,
+    val raidsTime: UInt = 0u,
+    val myRank: UInt = 0u,
+    val totalMoney: UInt = 0u
 ) {
     companion object {
         fun dummy(): NinjaExamInfo {

@@ -4,8 +4,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class ExamStageItemInfo(
-    val stage: UInt,
-    val examItemInfo: List<ExamItemInfo>
+    val stage: UInt = 1u,
+    val examItemInfo: List<ExamItemInfo> = emptyList()
 ) {
     companion object {
         fun dummy(): ExamStageItemInfo {

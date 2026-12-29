@@ -51,6 +51,7 @@ import game.gdpr.ReportGDPRCheckHandler
 import game.health.PlayerHeartBeatHandler
 import game.i18n.Messages
 import game.items.GetItemListHandler
+import game.ninjaExam.GetExamInfoHandler
 import game.others.PingHandler
 import game.player.bath.BathQueryHandler
 import game.player.character.GetPlayerInfoHandler
@@ -345,4 +346,5 @@ fun GameStageInitContext.handlers(serverContext: ServerContext) {
     handler(SignInGetInfoHandler())
     handler(BefallQueryHandler())
     handler(ExpeditionOpenUIHandler())
+    handler(GetExamInfoHandler())
 }
