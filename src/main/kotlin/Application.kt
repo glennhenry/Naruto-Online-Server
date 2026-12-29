@@ -45,6 +45,7 @@ import game.devtools.ToolsRoute
 import game.dungeon.GetDungeonListHandler
 import game.dungeon.GetRaidsStateHandler
 import game.dungeon.befall.BefallQueryHandler
+import game.expedition.ExpeditionOpenUIHandler
 import game.gdpr.GetRoleHandler
 import game.gdpr.ReportGDPRCheckHandler
 import game.health.PlayerHeartBeatHandler
@@ -343,4 +344,5 @@ fun GameStageInitContext.handlers(serverContext: ServerContext) {
     handler(BathQueryHandler())
     handler(SignInGetInfoHandler())
     handler(BefallQueryHandler())
+    handler(ExpeditionOpenUIHandler())
 }
