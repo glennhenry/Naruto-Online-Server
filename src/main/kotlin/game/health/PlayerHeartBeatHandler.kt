@@ -2,6 +2,7 @@ package game.health
 
 import encore.network.handler.FanchantHandler
 import encore.network.handler.HandlerContext
+import encore.time.TimeCenter
 import game.protocol.definition.NarutoFanchant
 import game.protocol.definition.ProtocolCmd
 import game.protocol.definition.cmdtype
@@ -12,7 +13,11 @@ class PlayerHeartBeatHandler : FanchantHandler<NarutoFanchant<*>> {
 
     override suspend fun handle(ctx: HandlerContext<NarutoFanchant<*>>) = with(ctx) {
         connection.write(
-            response(PlayerHeartBeatResponse(0u), fanchant)
+            response(
+                PlayerHeartBeatResponse(
+                    curServerTime = (TimeCenter.now() / 1000).toUInt()
+                ), fanchant
+            )
         )
     }
 }
