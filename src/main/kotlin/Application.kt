@@ -49,6 +49,7 @@ import game.health.PlayerHeartBeatHandler
 import game.i18n.Messages
 import game.items.GetItemListHandler
 import game.others.PingHandler
+import game.player.bath.BathQueryHandler
 import game.player.character.GetPlayerInfoHandler
 import game.player.friend.GetBlackListHandler
 import game.player.friend.GetFriendListHandler
@@ -337,4 +338,5 @@ fun GameStageInitContext.handlers(serverContext: ServerContext) {
     handler(GetDungeonListHandler())
     handler(GetBlackListHandler())
     handler(MoveHandler())
+    handler(BathQueryHandler())
 }

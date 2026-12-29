@@ -20,6 +20,7 @@ import game.player.view.UseSceneTeleportRequest
 import game.player.view.movement.PlayerMoveRequest
 import game.startup.login.LoginRequest
 import game.telemetry.ReportLog
+import kotlinx.serialization.ExperimentalSerializationApi
 import java.io.DataInputStream
 
 /**
@@ -60,6 +61,7 @@ class NarutoFanchantGuide : FanchantGuide<SocketProtocol> {
         )
     }
 
+    @ExperimentalSerializationApi
     override fun materialize(decoded: SocketProtocol): Fanchant {
         val bytes = if (decoded.commandId == ProtocolCmd.PT_LOGIN.id ||
             decoded.commandId == ProtocolCmd.CMD_GETENCRYPT_LIST.id
@@ -109,6 +111,7 @@ class NarutoFanchantGuide : FanchantGuide<SocketProtocol> {
             ProtocolCmd.GET_DUNGEON_LIST -> Protobuf.decode<GetDungeonListRequest>(bytes)
             ProtocolCmd.CMD_FRIEND_GET_BLACK_LIST -> null
             ProtocolCmd.REQ_MOVE_TO -> Protobuf.decode<PlayerMoveRequest>(bytes)
+            ProtocolCmd.CMD_ZONE_BATH_INFO_QUERY -> null
             else -> {
                 Fancam.warn {
                     "Discovered unrecognized commandId: '${decoded.commandId}'"
