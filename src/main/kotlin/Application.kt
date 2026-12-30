@@ -56,6 +56,7 @@ import game.others.PingHandler
 import game.player.bath.BathQueryHandler
 import game.player.character.GetPlayerInfoHandler
 import game.player.character.progress.GetPromoteInfoHandler
+import game.player.formation.ChooseFormationHandler
 import game.player.friend.GetBlackListHandler
 import game.player.friend.GetFriendListHandler
 import game.player.honor.GetTitleListHandler
@@ -353,4 +354,5 @@ fun GameStageInitContext.handlers(serverContext: ServerContext) {
     handler(GetNinjaPackageHandler())
     handler(GetTitleListHandler())
     handler(GetPromoteInfoHandler())
+    handler(ChooseFormationHandler())
 }
