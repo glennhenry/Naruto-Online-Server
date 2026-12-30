@@ -4,20 +4,20 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class EquipInfo(
-    val id: UInt,
-    val num: UInt,
-    val level: UInt,
-    val inlay: List<JadeInfo>,
-    val sequence: ULong,
+    val id: UInt = 0u,
+    val num: UInt = 0u,
+    val level: UInt = 0u,
+    val inlay: List<JadeInfo> = emptyList(),
+    val sequence: ULong = 0U,
     // equipment strengthen?
-    val forgeAttr: List<Int>,
-    val index: UInt,
+    val forgeAttr: List<Int> = emptyList(),
+    val index: UInt = 0u,
     // equipment upgrade?
-    val forgeQualityAttr: List<Int>,
-    val forgeLevel: Int,
-    val inlayStone: List<BagStoneInfo>,
-    val forgeSurmount: Int,
-    val protoFumoInfo: EquipFumoInfo,
+    val forgeQualityAttr: List<Int> = emptyList(),
+    val forgeLevel: Int = 0,
+    val inlayStone: List<BagStoneInfo> = emptyList(),
+    val forgeSurmount: Int = 0,
+    val protoFumoInfo: EquipFumoInfo? = null,
 ) {
     companion object {
         fun dummy(id: UInt): EquipInfo {

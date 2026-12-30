@@ -11,6 +11,7 @@ import game.gdpr.GetRoleRequest
 import game.others.Pong
 import game.player.character.GetPlayerInfoRequest
 import game.player.login.GameLoginRequest
+import game.player.ninja.GetNinjaPackageRequest
 import game.player.register.RecommendRoleNameRequest
 import game.player.register.RegisterRequest
 import game.player.view.ChangeSceneRequest
@@ -116,6 +117,7 @@ class NarutoFanchantGuide : FanchantGuide<SocketProtocol> {
             ProtocolCmd.BEFALL_DUNGEON_QUERY_INFO -> null
             ProtocolCmd.CMD_NEW_EXPEDITION_OPEN_UI -> null
             ProtocolCmd.GET_EXAM_INFO -> null
+            ProtocolCmd.CMD_ZONE_GET_NINJA_PACKAGE -> Protobuf.decode<GetNinjaPackageRequest>(bytes)
             else -> {
                 Fancam.warn {
                     "Discovered unrecognized commandId: '${decoded.commandId}'"

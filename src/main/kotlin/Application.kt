@@ -59,6 +59,7 @@ import game.player.friend.GetBlackListHandler
 import game.player.friend.GetFriendListHandler
 import game.player.honor.HonorSettingHandler
 import game.player.login.GameLoginHandler
+import game.player.ninja.GetNinjaPackageHandler
 import game.player.register.RecommendRoleNameHandler
 import game.player.register.RegisterHandler
 import game.player.view.*
@@ -347,4 +348,5 @@ fun GameStageInitContext.handlers(serverContext: ServerContext) {
     handler(BefallQueryHandler())
     handler(ExpeditionOpenUIHandler())
     handler(GetExamInfoHandler())
+    handler(GetNinjaPackageHandler())
 }
