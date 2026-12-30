@@ -1,5 +1,7 @@
 package game.player.view
 
+import encore.annotation.Encode
+import encore.annotation.Mode
 import encore.definition.GameReference
 import encore.network.handler.FanchantHandler
 import encore.network.handler.HandlerContext
@@ -9,10 +11,7 @@ import game.protocol.definition.ProtocolCmd
 import game.protocol.definition.cmdtype
 import game.protocol.response.RetInfo
 import game.protocol.response.response
-import kotlinx.serialization.EncodeDefault
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.protobuf.ProtoNumber
 
 /**
  * Free teleport times granted to every player.
@@ -28,7 +27,6 @@ const val TELEPORT_FREE_TIMES = 99
  * location (scene, x, y, face) so it can perform the scene change
  * locally through ChangeSceneCommand.
  */
-@OptIn(ExperimentalSerializationApi::class)
 class UseSceneTeleportHandler : FanchantHandler<NarutoFanchant<UseSceneTeleportRequest>> {
     override val fanchantType: String = cmdtype(ProtocolCmd.USE_SCENE_TELEPORT)
 
@@ -59,25 +57,22 @@ class UseSceneTeleportHandler : FanchantHandler<NarutoFanchant<UseSceneTeleportR
     }
 }
 
-@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class UseSceneTeleportRequest(
-    @ProtoNumber(1) val destSceneId: Int = 0
+    val destSceneId: Int = 0
 )
 
-@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 private data class UseSceneTeleportResponse(
-    @ProtoNumber(1) val retInfo: RetInfo,
-    @ProtoNumber(2) @EncodeDefault(EncodeDefault.Mode.NEVER) val location: TeleportLocation? = null,
-    @ProtoNumber(3) @EncodeDefault(EncodeDefault.Mode.NEVER) val timesInfo: SceneTeleportTimesInfo? = null
+    val retInfo: RetInfo = RetInfo(),
+    @Encode(Mode.NEVER) val location: TeleportLocation? = null,
+    @Encode(Mode.NEVER) val timesInfo: SceneTeleportTimesInfo? = null
 )
 
-@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class TeleportLocation(
-    @ProtoNumber(1) val scene: Int,
-    @ProtoNumber(2) val x: Int,
-    @ProtoNumber(3) val y: Int,
-    @ProtoNumber(4) val face: Int
+    val scene: Int = 0,
+    val x: Int = 0,
+    val y: Int = 0,
+    val face: Int = 0
 )

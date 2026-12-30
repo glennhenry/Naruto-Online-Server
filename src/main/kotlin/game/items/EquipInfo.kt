@@ -1,5 +1,7 @@
 package game.items
 
+import encore.annotation.Encode
+import kotlinx.serialization.EncodeDefault.Mode
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -17,7 +19,7 @@ data class EquipInfo(
     val forgeLevel: Int = 0,
     val inlayStone: List<BagStoneInfo> = emptyList(),
     val forgeSurmount: Int = 0,
-    val protoFumoInfo: EquipFumoInfo? = null,
+    @Encode(Mode.NEVER) val protoFumoInfo: EquipFumoInfo? = null,
 ) {
     companion object {
         fun dummy(id: UInt): EquipInfo {

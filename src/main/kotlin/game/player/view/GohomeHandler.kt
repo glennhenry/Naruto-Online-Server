@@ -1,5 +1,7 @@
 package game.player.view
 
+import encore.annotation.Encode
+import encore.annotation.Mode
 import encore.network.handler.FanchantHandler
 import encore.network.handler.HandlerContext
 import game.i18n.Messages
@@ -8,10 +10,7 @@ import game.protocol.definition.ProtocolCmd
 import game.protocol.definition.cmdtype
 import game.protocol.response.RetInfo
 import game.protocol.response.response
-import kotlinx.serialization.EncodeDefault
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.protobuf.ProtoNumber
 
 /**
  * Scene the HUD "gohome" button (Konoha logo) sends the player to:
@@ -34,7 +33,6 @@ const val GOHOME_Y = 1390
  * expects the arrival location (scene, x, y, face) so it can perform the
  * scene change locally through ChangeSceneCommand.
  */
-@OptIn(ExperimentalSerializationApi::class)
 class GohomeHandler : FanchantHandler<NarutoFanchant<*>> {
     override val fanchantType: String = cmdtype(ProtocolCmd.PLAYER_GOHOME)
 
@@ -58,22 +56,20 @@ class GohomeHandler : FanchantHandler<NarutoFanchant<*>> {
     }
 }
 
-@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 private data class GohomeResponse(
-    @ProtoNumber(1) val ret: RetInfo,
-    @ProtoNumber(2) @EncodeDefault(EncodeDefault.Mode.NEVER) val location: GohomeLocation? = null
+    val ret: RetInfo = RetInfo(),
+    @Encode(Mode.NEVER) val location: GohomeLocation? = null
 )
 
 /**
  * Arrival location returned to the client (ProtoLocationInfo equivalent).
  * Field numbers match the client's `serverProto.inc.ProtoLocationInfo`.
  */
-@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 private data class GohomeLocation(
-    @ProtoNumber(1) val scene: Int,
-    @ProtoNumber(2) val x: Int,
-    @ProtoNumber(3) val y: Int,
-    @ProtoNumber(4) val face: Int
+    val scene: Int = 0,
+    val x: Int = 0,
+    val y: Int = 0,
+    val face: Int = 0
 )

@@ -1,7 +1,8 @@
 package game.player.view
 
+import encore.annotation.Encode
+import encore.annotation.Mode
 import game.player.common.Point
-import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 
@@ -16,10 +17,8 @@ data class NpcLocation(
     val isFight: Boolean,
     val path: List<Point>,
     val speed: Int,
-    @EncodeDefault(EncodeDefault.Mode.NEVER)
-    val strongholdInfo: StrongholdCustomInfo? = null,
-    @EncodeDefault(EncodeDefault.Mode.NEVER)
-    val campNpcInfo: CampNpcInfo? = null,
+    @Encode(Mode.NEVER) val strongholdInfo: StrongholdCustomInfo? = null,
+    @Encode(Mode.NEVER) val campNpcInfo: CampNpcInfo? = null,
     val cdTime: Int,
 ) {
     companion object {
