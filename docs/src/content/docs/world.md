@@ -50,3 +50,20 @@ Afterward, it fires the command `RequestSelfMoveToCommand`, which is executed by
 It isn't necessary for the server to return back any response.
 
 In multiplayer condition, the server should share the movement to all players in the scene.
+
+#### World Map Movement
+
+If the player select a particular area in the world map, it will instruct the player to move to that area automatically.
+
+This will also generate `REQ_MOVE_TO` command, but there will be some differences:
+
+- The first `REQ_MOVE_TO` request send the payload of the player initial position and the portal destination to exit from that area. (2 length points array)
+- When a new area is entered, it then send another `REQ_MOVE_TO` request from the portal source of the previous area, with a potentially array of points larger than 2. The array of points here refer to the pathfinding step — probably used to make player's movement smooth to other player.
+
+For example, from South Konoha to Island Turtle:
+
+1. `REQ_MOVE_TO` points [initialPosition, exitPortalPosition(south east portal)]
+2. Entered Konoha Forest `REQ_MOVE_TO` points [portalSourcePosition, somePointInKonohaForest1, somePointInKonohaForest2, somePointInKonohaForest3, somePointInKonohaForest4, exitPortalPosition (south east portal)]
+3. Entered Grassy Coast `REQ_MOVE_TO` points [portalSourcePosition(north west portal), somePointInGrassyCoast1, somePointInGrassyCoast2, somePointInGrassyCoast3, exitPortalPosition(north east portal)]
+
+and so on... until it reaches Island Turtle
