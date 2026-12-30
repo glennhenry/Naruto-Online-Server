@@ -57,6 +57,7 @@ import game.player.bath.BathQueryHandler
 import game.player.character.GetPlayerInfoHandler
 import game.player.friend.GetBlackListHandler
 import game.player.friend.GetFriendListHandler
+import game.player.honor.GetTitleListHandler
 import game.player.honor.HonorSettingHandler
 import game.player.login.GameLoginHandler
 import game.player.ninja.GetNinjaPackageHandler
@@ -349,4 +350,5 @@ fun GameStageInitContext.handlers(serverContext: ServerContext) {
     handler(ExpeditionOpenUIHandler())
     handler(GetExamInfoHandler())
     handler(GetNinjaPackageHandler())
+    handler(GetTitleListHandler())
 }

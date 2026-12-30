@@ -118,6 +118,7 @@ class NarutoFanchantGuide : FanchantGuide<SocketProtocol> {
             ProtocolCmd.CMD_NEW_EXPEDITION_OPEN_UI -> null
             ProtocolCmd.GET_EXAM_INFO -> null
             ProtocolCmd.CMD_ZONE_GET_NINJA_PACKAGE -> Protobuf.decode<GetNinjaPackageRequest>(bytes)
+            ProtocolCmd.CMD_TITLE_GET_TITLE_LIST -> null
             else -> {
                 Fancam.warn {
                     "Discovered unrecognized commandId: '${decoded.commandId}'"
