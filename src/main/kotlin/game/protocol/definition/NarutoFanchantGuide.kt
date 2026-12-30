@@ -13,6 +13,7 @@ import game.player.character.GetPlayerInfoRequest
 import game.player.formation.ChooseFormationRequest
 import game.player.login.GameLoginRequest
 import game.player.ninja.GetNinjaPackageRequest
+import game.player.ninja.tactics.GetTacticInfoRequest
 import game.player.register.RecommendRoleNameRequest
 import game.player.register.RegisterRequest
 import game.player.view.ChangeSceneRequest
@@ -122,6 +123,8 @@ class NarutoFanchantGuide : FanchantGuide<SocketProtocol> {
             ProtocolCmd.CMD_TITLE_GET_TITLE_LIST -> null
             ProtocolCmd.CMD_ROLE_GET_PROMOTE_INFO -> null
             ProtocolCmd.CHOOSE_FORMATION -> Protobuf.decode<ChooseFormationRequest>(bytes)
+            ProtocolCmd.TACTIC_QUERY_INFO -> Protobuf.decode<GetTacticInfoRequest>(bytes)
+            ProtocolCmd.CMD_WOLF_TACTIC_GET_INFO -> Protobuf.decode<GetTacticInfoRequest>(bytes)
             else -> {
                 Fancam.warn {
                     "Discovered unrecognized commandId: '${decoded.commandId}'"
