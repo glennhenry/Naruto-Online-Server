@@ -11,6 +11,9 @@ plugins {
 
 kotlin {
     jvmToolchain(27)
+    compilerOptions {
+        freeCompilerArgs.add("-opt-in=kotlinx.serialization.ExperimentalSerializationApi")
+    }
 }
 
 group = "dev.narutool"
