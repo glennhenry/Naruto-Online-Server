@@ -37,7 +37,7 @@
 
     <!-- Custom config, follow `CustomConfig` definition in code -->
     <custom>
-        <version>EN_NarutoAlpha9.64Build300</version>
+        <version>EN_NarutoAlpha9.67Build300</version>
         <assetsDir>assets/game</assetsDir>
         <cdnUrl>cdnnarutoen-cst.oasgames.com</cdnUrl>
     </custom>

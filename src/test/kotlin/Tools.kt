@@ -115,9 +115,11 @@ object UpdateAssets {
         val res = File("workspace/resource.cfg")
         val rescfg = ResourceCfg(res).also { it.decode() }
         val index = LocalAssetsIndex(BaseAssetsDir).also { it.build() }
-        val sync = AssetsSyncer(index, rescfg.versionMap).sync()
-        AssetsReproducer(sync, BaseAssetsDir)
-            .optimalMirror()
+        if (index.status == LocalAssetsIndex.LocalIndexBuildStatus.Built) {
+            val sync = AssetsSyncer(index, rescfg.versionMap).sync()
+            AssetsReproducer(sync, BaseAssetsDir)
+                .optimalMirror()
+        }
     }
 }
 

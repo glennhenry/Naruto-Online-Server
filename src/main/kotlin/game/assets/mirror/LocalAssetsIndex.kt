@@ -29,11 +29,11 @@ class LocalAssetsIndex(private val assetsDir: String = BaseAssetsDir) {
     private val map = mutableMapOf<String, MutableList<LocalAssetsEntry>>()
     private var totalSize = 0L
 
-    private enum class LocalIndexBuildStatus {
+    enum class LocalIndexBuildStatus {
         NotBuilt, Building, Built
     }
 
-    private var status = LocalIndexBuildStatus.NotBuilt
+    var status = LocalIndexBuildStatus.NotBuilt
 
     /**
      * Start scanning the local directory to build the index,
@@ -59,18 +59,21 @@ class LocalAssetsIndex(private val assetsDir: String = BaseAssetsDir) {
                 }
                 dir.walk().filter { it.isFile }.forEach { file ->
                     val relativePath = file.relativeTo(dir).invariantSeparatorsPath
-                    val (version, pureAssetsPath) = relativePath.split('/', limit = 2)
+                    val parts = relativePath.split('/', limit = 2)
+                    if (parts.size == 2) {
+                        val [version, pureAssetsPath] = parts
 
-                    val size = file.length().toInt()
-                    map.getOrPut(pureAssetsPath) { mutableListOf() }.add(
-                        LocalAssetsEntry(
-                            path = AssetsPath(pureAssetsPath),
-                            version = VersionTag(version),
-                            size = size
+                        val size = file.length().toInt()
+                        map.getOrPut(pureAssetsPath) { mutableListOf() }.add(
+                            LocalAssetsEntry(
+                                path = AssetsPath(pureAssetsPath),
+                                version = VersionTag(version),
+                                size = size
+                            )
                         )
-                    )
 
-                    totalSize += size
+                        totalSize += size
+                    }
                 }
             } catch (e: Exception) {
                 Fancam.error(e, "local_idx") { "Scandal detected while buildling local index" }
