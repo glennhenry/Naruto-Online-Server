@@ -62,7 +62,10 @@ import game.player.friend.GetFriendListHandler
 import game.player.honor.GetTitleListHandler
 import game.player.honor.HonorSettingHandler
 import game.player.login.GameLoginHandler
+import game.player.ninja.GetNinjaInfoHandler
 import game.player.ninja.GetNinjaPackageHandler
+import game.player.ninja.GetNinjaStorageHandler
+import game.player.ninja.GetNinjaTroopHandler
 import game.player.ninja.tactics.TacticQueryInfoHandler
 import game.player.ninja.tactics.WolfTacticGetInfoHandler
 import game.player.register.RecommendRoleNameHandler
@@ -359,4 +362,7 @@ fun GameStageInitContext.handlers(serverContext: ServerContext) {
     handler(ChooseFormationHandler())
     handler(TacticQueryInfoHandler())
     handler(WolfTacticGetInfoHandler())
+    handler(GetNinjaTroopHandler())
+    handler(GetNinjaStorageHandler())
+    handler(GetNinjaInfoHandler())
 }

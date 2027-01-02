@@ -10,7 +10,7 @@ data class NinjaInfo(
     val ninjaSequence: UInt = 0u,
     val ninjaId: UInt = 0u,
     val level: UInt = 0u,
-    val ninjaState: UInt = 0u,
+    val ninjaState: UInt = 0u, // 0 = unowned, 1/2 = owned (?)
     @Encode(Mode.NEVER) val detailInfo: NinjaDetailInfo? = null,
     val equipementInfo: List<EquipInfo> = emptyList(),
     val awakenLevel: UInt = 0u,
